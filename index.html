@@ -48,7 +48,7 @@
     box-shadow:10px 10px 0 var(--red);
   }
   img.avatar{
-    width:168px;height:168px;border-radius:50%;object-fit:contain;object-position:center;background:white;;;;
+    width:168px;height:168px;border-radius:50%;object-fit:contain;object-position:center;
     border:7px solid var(--yellow);outline:4px solid var(--ink);
     box-shadow:0 6px 0 rgba(23,37,84,.25);
   }
@@ -100,7 +100,7 @@
   .b-pink{background:var(--pink);color:#fff}
   .b-green{background:var(--green);color:#fff}
   .b-yellow{background:var(--yellow);color:var(--ink)}
-  .b-white{background:#fff;;color:var(--ink)}
+  .b-white{background:#fff;color:var(--ink)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   @media (max-width:560px){.grid{grid-template-columns:1fr} body{font-size:19px} section{padding:22px 18px}}
   p{margin:14px 0}
@@ -113,17 +113,17 @@
   }
   img.hero,img.banner{width:100%;height:auto;display:block;border:4px solid var(--ink);border-radius:26px;margin-top:22px}
   img.banner{margin:0 0 18px}
-  h2 img.face{flex:0 0 auto;width:64px;height:64px;border-radius:50%;object-fit:contain;object-position:center;background:white;;;;border:4px solid var(--ink)}
+  h2 img.face{flex:0 0 auto;width:64px;height:64px;border-radius:50%;object-fit:contain;object-position:center;border:4px solid var(--ink)}
   a.btn{display:flex;align-items:center;gap:14px}
-  a.btn img.thumb{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:contain;object-position:center;background:white;;;;border:3px solid var(--ink);background:#fff;}
+  a.btn img.thumb{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:contain;object-position:center;border:3px solid var(--ink);background:#fff}
   .friends{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 4px;text-align:center}
   .friends figure{margin:0}
-  .friends img{width:100%;height:auto;aspect-ratio:1;display:block;object-fit:contain;object-position:center;background:white;;;;border-radius:50%;border:4px solid var(--ink)}
+  .friends img{width:100%;aspect-ratio:1;object-fit:contain;object-position:center;border-radius:50%;border:4px solid var(--ink)}
   .friends figcaption{font-weight:900;font-size:18px;margin-top:6px}
   .colorwrap{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
   .colorwrap img.page{width:100%;height:auto;border:4px solid var(--ink);border-radius:18px}
   @media (max-width:560px){.colorwrap{grid-template-columns:120px 1fr} h2 img.face{width:54px;height:54px}}
-  footer img.mini{width:40px;height:40px;border-radius:50%;object-fit:contain;object-position:center;background:white;;;;border:3px solid #fff;vertical-align:middle;margin:0 4px}
+  footer img.mini{width:40px;height:40px;border-radius:50%;object-fit:contain;object-position:center;border:3px solid #fff;vertical-align:middle;margin:0 4px}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto} a.btn{transition:none}
   }
@@ -133,7 +133,7 @@
 <div class="card">
 
   <header>
-    <img class="avatar" src="art/rae.jpg?v=2" width="320" height="320"
+    <img class="avatar" src="art/rae.jpg" width="320" height="320"
          alt="Rae, light-brown hair in a single ponytail, green jacket — Rae's Tales with Tails">
     <h1>Rae's Tales<br>with <span class="pop">Tails!</span></h1>
     <p class="tagline">Join Rae, Ace &amp; Moose for gentle animated stories for kids — kindness, courage, friendship, and helping out.</p>
@@ -142,70 +142,70 @@
   </header>
 
   <section class="watch" aria-labelledby="watch-h">
-    <h2 id="watch-h"><img class="face" src="art/moose.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Watch</h2>
-    <a class="btn b-red" href="https://www.youtube.com/@KiddieCornerTales2"><img class="thumb" src="art/rae.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Watch on YouTube</a>
+    <h2 id="watch-h"><img class="face" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Watch</h2>
+    <a class="btn b-red" href="https://www.youtube.com/@KiddieCornerTales2"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">Watch on YouTube</a>
     <div class="grid">
-      <a class="btn b-blue" href="https://www.youtube.com/playlist?list=PLOqlTbpsjJ1Q"><img class="thumb" src="art/ace.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Holiday Stories</a>
-      <a class="btn b-green" href="https://www.youtube.com/playlist?list=PLHWDCuG_anUE"><img class="thumb" src="art/moose.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Animal Friends</a>
-      <a class="btn b-purple" href="https://www.youtube.com/playlist?list=PLFKJReo7DibY"><img class="thumb" src="art/pip.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Quiet-Time Stories</a>
-      <a class="btn b-yellow" href="https://www.youtube.com/playlist?list=PLBCvbLRlwewo"><img class="thumb" src="art/rae.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Kindness &amp; Helping</a>
+      <a class="btn b-blue" href="https://www.youtube.com/playlist?list=PLOqlTbpsjJ1Q"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Holiday Stories</a>
+      <a class="btn b-green" href="https://www.youtube.com/playlist?list=PLHWDCuG_anUE"><img class="thumb" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Animal Friends</a>
+      <a class="btn b-purple" href="https://www.youtube.com/playlist?list=PLFKJReo7DibY"><img class="thumb" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">Quiet-Time Stories</a>
+      <a class="btn b-yellow" href="https://www.youtube.com/playlist?list=PLBCvbLRlwewo"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">Kindness &amp; Helping</a>
     </div>
   </section>
 
   <section class="listen" aria-labelledby="listen-h">
-    <h2 id="listen-h"><img class="face" src="art/ace.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Listen</h2>
+    <h2 id="listen-h"><img class="face" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Listen</h2>
     <img class="banner" src="art/listen-cozy.jpg" width="840" height="498" loading="lazy" alt="Rae with her blue star backpack and the wish jar, Moose sitting beside her and Ace curled up asleep">
-    <a class="btn b-green" href="https://open.spotify.com/show/31sbljm6NnEYH7nQx2gKBE"><img class="thumb" src="art/ace.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Spotify</a>
-    <a class="btn b-purple" href="https://podcasts.apple.com/us/podcast/raes-tales-with-tails/id6847356202"><img class="thumb" src="art/pip.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Apple Podcasts</a>
+    <a class="btn b-green" href="https://open.spotify.com/show/31sbljm6NnEYH7nQx2gKBE"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Spotify</a>
+    <a class="btn b-purple" href="https://podcasts.apple.com/us/podcast/raes-tales-with-tails/id6847356202"><img class="thumb" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">Apple Podcasts</a>
     <div class="grid">
-      <a class="btn b-red" href="https://www.iheart.com/podcast/1333-raes-tales-with-tails-352416389/">iHeart</a>
-      <a class="btn b-blue" href="https://www.pandora.com/podcast/raes-tales-with-tails/PC:1001126912">Pandora</a>
-      <a class="btn b-orange" href="https://pca.st/d0g6wb7r">Pocket Casts</a>
-      <a class="btn b-pink" href="https://tunein.com/radio/p4883868">TuneIn</a>
-      <a class="btn b-teal" href="https://deezer.com/show/1003895762">Deezer</a>
-      <a class="btn b-yellow" href="https://podcastaddict.com/podcast/rae-s-tales-with-tails/7446620">Podcast Addict</a>
-      <a class="btn b-green" href="https://www.podbean.com/podcast-detail/fqdnh-3bca52/Rae%27s-Tales-with-Tails-Podcast">Podbean</a>
-      <a class="btn b-purple" href="https://music.amazon.com/podcasts/5d6ffa67-4d7f-44b8-b4d7-3ff992aa1e3b">Amazon Music</a>
-      <a class="btn b-red" href="https://www.podchaser.com/podcasts/raes-tales-with-tails-6712103">Podchaser</a>
-      <a class="btn b-blue" href="https://castbox.fm/channel/Rae's-Tales-with-Tails-id7533131?country=us">Castbox</a>
+      <a class="btn b-red" href="https://www.iheart.com/podcast/1333-raes-tales-with-tails-352416389/"><img class="thumb" src="art/seth.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">iHeart</a>
+      <a class="btn b-blue" href="https://www.pandora.com/podcast/raes-tales-with-tails/PC:1001126912"><img class="thumb" src="art/josh.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Pandora</a>
+      <a class="btn b-orange" href="https://pca.st/d0g6wb7r"><img class="thumb" src="art/teether.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Pocket Casts</a>
+      <a class="btn b-pink" href="https://tunein.com/radio/p4883868"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">TuneIn</a>
+      <a class="btn b-teal" href="https://deezer.com/show/1003895762"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Deezer</a>
+      <a class="btn b-yellow" href="https://podcastaddict.com/podcast/rae-s-tales-with-tails/7446620"><img class="thumb" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Podcast Addict</a>
+      <a class="btn b-green" href="https://www.podbean.com/podcast-detail/fqdnh-3bca52/Rae%27s-Tales-with-Tails-Podcast"><img class="thumb" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">Podbean</a>
+      <a class="btn b-purple" href="https://music.amazon.com/podcasts/5d6ffa67-4d7f-44b8-b4d7-3ff992aa1e3b"><img class="thumb" src="art/seth.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Amazon Music</a>
+      <a class="btn b-red" href="https://www.podchaser.com/podcasts/raes-tales-with-tails-6712103"><img class="thumb" src="art/josh.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Podchaser</a>
+      <a class="btn b-blue" href="https://castbox.fm/channel/Rae's-Tales-with-Tails-id7533131?country=us"><img class="thumb" src="art/teether.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Castbox</a>
     </div>
     <p class="note">Also coming to Listen Notes — search “Rae's Tales with Tails”.</p>
   </section>
 
   <section class="color" aria-labelledby="color-h">
-    <h2 id="color-h"><img class="face" src="art/rae.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Color</h2>
+    <h2 id="color-h"><img class="face" src="art/seth.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Color</h2>
     <div class="colorwrap">
       <img class="page" src="art/coloring-page.jpg" width="520" height="672" loading="lazy" alt="A page from the coloring book: Rae planting in the garden with Ace, ready to color">
-      <a class="btn b-pink" href="https://www.etsy.com/listing/4643763358/raes-tales-with-tails-coloring-book-50"><img class="thumb" src="art/rae.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Color with Rae, Ace &amp; Moose — 50-page coloring book on Etsy</a>
+      <a class="btn b-pink" href="https://www.etsy.com/listing/4643763358/raes-tales-with-tails-coloring-book-50"><img class="thumb" src="art/teether.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Color with Rae, Ace &amp; Moose — 50-page coloring book on Etsy</a>
     </div>
   </section>
 
   <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h"><img class="face" src="art/pip.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">About the stories</h2>
+    <h2 id="about-h"><img class="face" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">About the stories</h2>
     <img class="banner" src="art/pip-oak.jpg" width="840" height="468" loading="lazy" alt="Pip, the grey squirrel with a white belly, sitting on a branch of the big oak tree">
     <p>Rae's Tales with Tails is a gentle animated story series for kids, starring Rae and her two German Shepherds — Ace, the calm white Shepherd, and Moose, the goofy saddleback. Each short episode is a kind, funny story about helping out, being brave, and being a good friend, made for story time, quiet time, and bedtime.</p>
     <p>New stories arrive every Wednesday. Watch the <a href="https://www.youtube.com/playlist?list=PLU3jSjUXeUaI">full Rae's Tales with Tails playlist on YouTube</a>, browse <a href="https://www.youtube.com/playlist?list=PLOqlTbpsjJ1Q">holiday stories for kids</a> or <a href="https://www.youtube.com/playlist?list=PLBCvbLRlwewo">kindness stories about helping out</a>, or listen to the podcast on Spotify, Apple Podcasts, and everywhere podcasts play. Captions are on every episode, so grown-ups can read along too.</p>
     <div class="friends">
-      <figure><img src="art/rae.jpg?v=2" width="320" height="320" loading="lazy" alt="Rae, light-brown hair in a single ponytail, green jacket"><figcaption>Rae</figcaption></figure>
-      <figure><img src="art/ace.jpg?v=2" width="320" height="320" loading="lazy" alt="Ace, the calm white German Shepherd"><figcaption>Ace</figcaption></figure>
-      <figure><img src="art/moose.jpg?v=2" width="320" height="320" loading="lazy" alt="Moose, the goofy saddleback black-and-tan German Shepherd"><figcaption>Moose</figcaption></figure>
-      <figure><img src="art/pip.jpg?v=2" width="320" height="320" loading="lazy" alt="Pip, the small grey squirrel with a white belly"><figcaption>Pip</figcaption></figure>
+      <figure><img src="art/rae.jpg" width="320" height="320" loading="lazy" alt="Rae, light-brown hair in a single ponytail, green jacket"><figcaption>Rae</figcaption></figure>
+      <figure><img src="art/ace.jpg" width="320" height="320" loading="lazy" alt="Ace, the calm white German Shepherd"><figcaption>Ace</figcaption></figure>
+      <figure><img src="art/moose.jpg" width="320" height="320" loading="lazy" alt="Moose, the goofy saddleback black-and-tan German Shepherd"><figcaption>Moose</figcaption></figure>
+      <figure><img src="art/pip.jpg" width="320" height="320" loading="lazy" alt="Pip, the small grey squirrel with a white belly"><figcaption>Pip</figcaption></figure>
     </div>
   </section>
 
   <section class="follow" aria-labelledby="follow-h">
-    <h2 id="follow-h"><img class="face" src="art/rae.jpg?v=2" width="320" height="320" alt="" aria-hidden="true">Follow along</h2>
+    <h2 id="follow-h"><img class="face" src="art/josh.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Follow along</h2>
     <img class="banner" src="art/hero-trio-pip.jpg" width="800" height="440" loading="lazy" alt="Moose, Rae in her red duck boots, Ace and Pip together on the grass under the oak">
     <div class="grid">
-      <a class="btn b-teal" href="https://www.tiktok.com/@raes.tales.with.tails">TikTok</a>
-      <a class="btn b-pink" href="https://www.instagram.com/raestaleswithtails/">Instagram</a>
-      <a class="btn b-blue" href="https://www.facebook.com/profile.php?id=61595813436480">Facebook Page</a>
-      <a class="btn b-red" href="https://www.pinterest.com/raestaleswithtails/">Pinterest</a>
+      <a class="btn b-teal" href="https://www.tiktok.com/@raes.tales.with.tails"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">TikTok</a>
+      <a class="btn b-pink" href="https://www.instagram.com/raestaleswithtails/"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Instagram</a>
+      <a class="btn b-blue" href="https://www.facebook.com/profile.php?id=61595813436480"><img class="thumb" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Facebook Page</a>
+      <a class="btn b-red" href="https://www.pinterest.com/raestaleswithtails/"><img class="thumb" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">Pinterest</a>
     </div>
     <p class="note">@raes.tales.with.tails on TikTok · @raestaleswithtails on Instagram &amp; Pinterest</p>
   </section>
 
-  <footer><img class="mini" src="art/rae.jpg?v=2" width="320" height="320" alt="" aria-hidden="true"> Perfect for quiet time, car rides, and family story time. <img class="mini" src="art/ace.jpg?v=2" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/moose.jpg?v=2" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/pip.jpg?v=2" width="320" height="320" alt="" aria-hidden="true"></footer>
+  <footer><img class="mini" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true"> Perfect for quiet time, car rides, and family story time. <img class="mini" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true"></footer>
 
 </div>
 </body>
