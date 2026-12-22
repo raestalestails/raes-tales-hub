@@ -150,6 +150,10 @@
   @media (max-width:560px){.colorwrap{grid-template-columns:120px 1fr} h2 img.face{width:54px;height:54px}}
   footer img.mini{width:40px;height:40px;border-radius:50%;object-fit:contain;object-position:center;border:3px solid #fff;vertical-align:middle;margin:2px 3px}
   @media (max-width:560px){footer{border-radius:28px} footer img.mini{width:34px;height:34px}}
+  footer a.mini-link{display:inline-block;border-radius:50%;vertical-align:middle}
+  footer a.mini-link:hover img.mini,footer a.mini-link:focus-visible img.mini{transform:translateY(-3px) scale(1.08);border-color:var(--yellow)}
+  footer a.mini-link:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+  footer img.mini{transition:transform .15s ease}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto} a.btn{transition:none}
   }
@@ -253,8 +257,18 @@
     <p class="note">@raes.tales.with.tails on TikTok · @raestaleswithtails on Instagram &amp; Pinterest</p>
   </section>
 
-  <footer><img class="mini" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true"> Perfect for quiet time, car rides, and family story time. <img class="mini" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/seth.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/josh.jpg" width="320" height="320" alt="" aria-hidden="true"><img class="mini" src="art/teether.jpg" width="320" height="320" alt="" aria-hidden="true"></footer>
+  <footer><a class="mini-link" href="#about" data-character="Rae" aria-label="Meet Rae"><img class="mini" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true"></a> Perfect for quiet time, car rides, and family story time. <a class="mini-link" href="#about" data-character="Ace" aria-label="Meet Ace"><img class="mini" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true"></a><a class="mini-link" href="#about" data-character="Moose" aria-label="Meet Moose"><img class="mini" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true"></a><a class="mini-link" href="#about" data-character="Pip" aria-label="Meet Pip"><img class="mini" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true"></a><a class="mini-link" href="#about" data-character="Seth" aria-label="Meet Seth"><img class="mini" src="art/seth.jpg" width="320" height="320" alt="" aria-hidden="true"></a><a class="mini-link" href="#about" data-character="Josh" aria-label="Meet Josh"><img class="mini" src="art/josh.jpg" width="320" height="320" alt="" aria-hidden="true"></a><a class="mini-link" href="#about" data-character="Teether" aria-label="Meet Teether"><img class="mini" src="art/teether.jpg" width="320" height="320" alt="" aria-hidden="true"></a></footer>
 
 </div>
+<script>
+      document.querySelectorAll('.mini-link').forEach(function(link){
+        link.addEventListener('click',function(){
+          var target=document.querySelector('.friend-btn[data-name="'+link.dataset.character+'"]');
+          if(target){target.click();}
+          var panel=document.getElementById('bio-panel');
+          if(panel){setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'center'});},50);}
+        });
+      });
+    </script>
 </body>
 </html>
