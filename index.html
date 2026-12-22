@@ -133,10 +133,18 @@
   h2 img.face{flex:0 0 auto;width:64px;height:64px;border-radius:50%;object-fit:contain;object-position:center;border:4px solid var(--ink)}
   a.btn{display:flex;align-items:center;gap:14px}
   a.btn img.thumb{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:contain;object-position:center;border:3px solid var(--ink);background:#fff}
-  .friends{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 4px;text-align:center}
-  .friends figure{margin:0}
-  .friends img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:center;border-radius:50%;border:4px solid var(--ink)}
+  .friends{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 4px;text-align:center}
+  .friends figure{margin:0;flex:0 1 calc(25% - 12px);min-width:104px}
+  .friends button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:24px;padding:6px}
+  .friends button:focus-visible{outline:5px solid #1D4ED8;outline-offset:3px}
+  .friends img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:center;border-radius:50%;border:4px solid var(--ink);background:#fff;transition:transform .15s ease,box-shadow .15s ease}
+  .friends button:hover img,.friends button[aria-expanded="true"] img{transform:translateY(-4px) scale(1.04);box-shadow:0 6px 0 var(--ink)}
   .friends figcaption{font-weight:900;font-size:18px;margin-top:6px}
+  .friends button[aria-expanded="true"] figcaption{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:4px}
+  .bio-panel{margin:16px 0 6px;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:18px 20px;box-shadow:6px 6px 0 var(--ink)}
+  .bio-panel h3{margin:0 0 6px;font-size:28px;line-height:1.1}
+  .bio-panel p{margin:0}
+  .tap-hint{text-align:center;font-weight:900;margin:14px 0 0}
   .colorwrap{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
   .colorwrap img.page{width:100%;height:auto;border:4px solid var(--ink);border-radius:18px}
   @media (max-width:560px){.colorwrap{grid-template-columns:120px 1fr} h2 img.face{width:54px;height:54px}}
@@ -205,12 +213,30 @@
     <img class="banner" src="art/pip-oak.jpg" width="840" height="468" loading="lazy" alt="Pip, the grey squirrel with a white belly, sitting on a branch of the big oak tree">
     <p>Rae's Tales with Tails is a gentle animated story series for kids, starring Rae and her two German Shepherds — Ace, the calm white Shepherd, and Moose, the goofy saddleback. Each short episode is a kind, funny story about helping out, being brave, and being a good friend, made for story time, quiet time, and bedtime.</p>
     <p>New stories arrive every Wednesday. Watch the <a href="https://www.youtube.com/playlist?list=PLU3jSjUXeUaI">full Rae's Tales with Tails playlist on YouTube</a>, browse <a href="https://www.youtube.com/playlist?list=PLOqlTbpsjJ1Q">holiday stories for kids</a> or <a href="https://www.youtube.com/playlist?list=PLBCvbLRlwewo">kindness stories about helping out</a>, or listen to the podcast on Spotify, Apple Podcasts, and everywhere podcasts play. Captions are on every episode, so grown-ups can read along too.</p>
+    <p class="tap-hint">Tap a friend to meet them!</p>
     <div class="friends">
-      <figure><img src="art/rae.jpg?v=3" width="320" height="320" loading="lazy" alt="Rae, light-brown hair in a single ponytail, green jacket"><figcaption>Rae</figcaption></figure>
-      <figure><img src="art/ace.jpg?v=3" width="320" height="320" loading="lazy" alt="Ace, the calm white German Shepherd"><figcaption>Ace</figcaption></figure>
-      <figure><img src="art/moose.jpg?v=3" width="320" height="320" loading="lazy" alt="Moose, the goofy saddleback black-and-tan German Shepherd"><figcaption>Moose</figcaption></figure>
-      <figure><img src="art/pip.jpg?v=3" width="320" height="320" loading="lazy" alt="Pip, the small grey squirrel with a white belly"><figcaption>Pip</figcaption></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="true" aria-controls="bio-panel" data-name="Rae" data-bio="Rae is 7 years old, with light-brown hair in a single ponytail, a green jacket, and red boots with a yellow duck on the side. She is kind, brave, and always ready to help a friend — even when the brave thing feels a little bit hard."><img src="art/rae.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Rae</figcaption></button></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="false" aria-controls="bio-panel" data-name="Ace" data-bio="Ace is Rae's calm, solid-white German Shepherd with a blue collar. He thinks first, listens carefully, and is the steady helper who shows everyone how to take a tiny first step."><img src="art/ace.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Ace</figcaption></button></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="false" aria-controls="bio-panel" data-name="Moose" data-bio="Moose is Rae's goofy saddleback black-and-tan German Shepherd. He has a huge heart, a very wiggly tail, and a talent for funny mix-ups — and he always tells the truth and helps fix them."><img src="art/moose.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Moose</figcaption></button></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="false" aria-controls="bio-panel" data-name="Pip" data-bio="Pip is the small grey squirrel with a white belly who lives in the big oak tree. Pip is curious, quick, and loves watching Rae, Ace, and Moose from a cozy branch."><img src="art/pip.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Pip</figcaption></button></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="false" aria-controls="bio-panel" data-name="Seth" data-bio="Seth is Rae's 9-year-old cousin. He is smart, thoughtful, and great at figuring out a plan when the friends need a good idea."><img src="art/seth.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Seth</figcaption></button></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="false" aria-controls="bio-panel" data-name="Josh" data-bio="Josh is Rae's 8-year-old cousin. He is smart and a little bit goofy, with freckles and a big grin — he makes every visit funnier."><img src="art/josh.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Josh</figcaption></button></figure>
+      <figure><button type="button" class="friend-btn" aria-expanded="false" aria-controls="bio-panel" data-name="Teether" data-bio="Teether is Seth and Josh's tiny adopted dog, mostly white with a black patch over one ear. He is the friendliest dog around, always wants to play — and if there is food nearby, he will probably grab it!"><img src="art/teether.jpg?v=3" width="320" height="320" loading="lazy" alt=""><figcaption>Teether</figcaption></button></figure>
     </div>
+    <div class="bio-panel" id="bio-panel" aria-live="polite">
+      <h3 id="bio-name">Rae</h3>
+      <p id="bio-text">Rae is 7 years old, with light-brown hair in a single ponytail, a green jacket, and red boots with a yellow duck on the side. She is kind, brave, and always ready to help a friend — even when the brave thing feels a little bit hard.</p>
+    </div>
+    <script>
+      document.querySelectorAll('.friend-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          document.querySelectorAll('.friend-btn').forEach(function(b){b.setAttribute('aria-expanded','false')});
+          btn.setAttribute('aria-expanded','true');
+          document.getElementById('bio-name').textContent=btn.dataset.name;
+          document.getElementById('bio-text').textContent=btn.dataset.bio;
+        });
+      });
+    </script>
   </section>
 
   <section class="follow" id="follow" aria-labelledby="follow-h">
