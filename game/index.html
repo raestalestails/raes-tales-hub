@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Help Moose Find the Fancy Stick! Animated Game for Kids | Rae's Tales with Tails</title>
-<meta name="description" content="Big animated free game for kids with Rae, Ace, Moose and Pip. 10 mini-games, spoken instructions, stickers. No ads, no chat, no purchases.">
+<meta name="description" content="Big animated free game for kids with Rae, Ace, Moose, Pip, Seth, Josh and Teether. 10 mini-games, spoken instructions, stickers. No ads, no chat, no purchases.">
 <meta name="theme-color" content="#0284C7">
 <link rel="canonical" href="https://raestaleswithtails.com/game/">
 <meta property="og:title" content="Help Moose Find the Fancy Stick!">
@@ -57,8 +57,8 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 .helperRunner{position:absolute;bottom:8px;left:2%;z-index:2;width:84px;height:84px;pointer-events:none;transition:left .95s ease-in-out}
 .helperRunner img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:runbob .22s ease-in-out infinite alternate}
 .helperRunner.flip img{transform:scaleX(-1)}
-.helpers{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
-.helpers button{border:4px solid #0B2A5B;border-radius:22px;background:#E8F6FF;padding:8px;cursor:pointer;font:inherit;font-weight:900;font-size:18px;min-width:108px;min-height:140px}
+.helpers{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:10px 0}
+.helpers button{border:4px solid #0B2A5B;border-radius:22px;background:#E8F6FF;padding:8px;cursor:pointer;font:inherit;font-weight:900;font-size:18px;min-width:96px;min-height:140px}
 .helpers button img{width:92px;height:96px;object-fit:contain;object-position:bottom;display:block;margin:0 auto 2px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
 .helpers button.sel img{animation:runbob .22s ease-in-out infinite alternate}
 .helpers button.sel{background:#FFC400;transform:scale(1.07);box-shadow:0 5px 0 #0B2A5B}
@@ -188,6 +188,29 @@ svg{pointer-events:none}
 .certChars img.small{height:clamp(40px,10vw,64px)}
 .certName{display:block;font-size:clamp(36px,9vw,56px);font-weight:900;color:#0B2A5B;line-height:1.15;margin:4px 0;overflow-wrap:break-word}
 #certNameInput{font:inherit;font-size:22px;font-weight:800;text-align:center;padding:12px;border:4px solid #0B2A5B;border-radius:16px;width:min(320px,86%);margin:8px 0}
+/* Bigger tap targets on phones: every tappable thing a little kid might
+   aim at is at least ~56px, most much bigger, without cramming the stage. */
+@media (max-width:540px){
+ .helpers{grid-template-columns:repeat(3,1fr);gap:8px}
+ .helpers button{min-width:0;min-height:122px;font-size:17px;padding:6px 2px}
+ .helpers button img{width:76px;height:82px}
+ .map button{width:48px;height:48px;font-size:20px}
+ .toggles button{min-height:52px;padding:10px 14px;font-size:16px}
+ .btn{min-height:64px}.btn.big{min-height:72px}
+ .laneBtns button{min-width:118px;min-height:82px;font-size:40px}
+ .findItem{width:84px;height:84px;padding:12px}
+ .slot{width:84px;height:84px}
+ .fortItem{width:74px;height:74px}
+ .fortTray{gap:6px}
+ .memCard{min-height:118px}
+ .flipCard{min-height:118px}
+ .flakeBtn{width:92px;height:92px}
+ .wishStar{width:92px;height:92px;font-size:66px}
+ .palette button{width:62px;height:62px}
+ .mound{min-height:172px}
+ .colorWrap{inset:8px 8px 140px}
+ .colorWrap [data-region]{stroke-width:9}
+}
 @media print{body{background:#fff}.card{box-shadow:none;border:0}.toggles,.map,.progress,#againBtn,#printBtn,#certNameGate,.stars,#levelLabel{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
@@ -229,11 +252,14 @@ svg{pointer-events:none}
   <div id="win" class="hidden">
     <div class="trophy" aria-hidden="true">🏆</div>
     <p class="celebrate">🎉 HOORAY! You did it!<br>You found the fancy stick!</p>
-    <div class="parade" id="parade" aria-label="Rae, Ace, Moose and Pip parade">
+    <div class="parade" id="parade" aria-label="Rae, Ace, Moose, Pip, Seth, Josh and Teether parade">
       <img src="char-rae.png" alt="Rae dancing" style="animation-delay:0s,0s">
-      <img src="char-ace.png" alt="Ace dancing" style="animation-delay:1.1s,.1s">
-      <img src="char-moose.png" alt="Moose dancing" style="animation-delay:2.2s,.2s">
-      <img src="char-pip.png" alt="Pip dancing" style="animation-delay:3.3s,.05s">
+      <img src="char-ace.png" alt="Ace dancing" style="animation-delay:1s,.1s">
+      <img src="char-moose.png" alt="Moose dancing" style="animation-delay:2s,.2s">
+      <img src="char-pip.png" alt="Pip dancing" style="animation-delay:3s,.05s">
+      <img src="char-seth.png" alt="Seth dancing" style="animation-delay:4s,.15s">
+      <img src="char-josh.png" alt="Josh dancing" style="animation-delay:5s,.08s">
+      <img src="char-teether.png" alt="Teether dancing" style="animation-delay:6s,.18s">
     </div>
     <p class="prompt">⭐ Your sticker book opens! ⭐</p>
     <div id="winStickers"></div>
@@ -284,10 +310,20 @@ var ICONS={
  flashlight:'<svg viewBox="0 0 100 100"><path d="M38 42 h24 l8 42 H30z" fill="#FFC400" stroke="#0B2A5B" stroke-width="5"/><rect x="34" y="24" width="32" height="20" rx="6" fill="#0B2A5B"/><path d="M50 4 v10 M28 10 l8 8 M72 10 l-8 8" stroke="#FF8A00" stroke-width="6" stroke-linecap="round"/></svg>'
 };
 var HELPERS=[
- {id:"rae",name:"Rae",img:"char-rae.png",alt:"Rae with a single ponytail and green jacket",line:"Hi! I'm Rae! Let's play!"},
- {id:"ace",name:"Ace",img:"char-ace.png",alt:"Ace, the solid-white German Shepherd",line:"Woof! Ace is ready!"},
- {id:"moose",name:"Moose",img:"char-moose.png",alt:"Moose, the saddleback black-and-tan German Shepherd",line:"Moose is ready to dig!"},
- {id:"pip",name:"Pip",img:"char-pip.png",alt:"Pip, the grey squirrel",line:"Pip says, let's play!"}
+ {id:"rae",name:"Rae",img:"char-rae.png",alt:"Rae with a single ponytail and green jacket",line:"Hi! I'm Rae! Let's play!",
+  lines:["Hi! I'm Rae! Let's play!","Hi, friend! Rae here! Let's go!","Yay! Let's play together!"]},
+ {id:"ace",name:"Ace",img:"char-ace.png",alt:"Ace, the solid-white German Shepherd",line:"Woof! Ace is ready!",
+  lines:["Woof! Ace is ready!","Woof woof! Let's fetch and play!","Ace is here! Let's go, friend!"]},
+ {id:"moose",name:"Moose",img:"char-moose.png",alt:"Moose, the saddleback black-and-tan German Shepherd",line:"Moose is ready to dig!",
+  lines:["Moose is ready to dig!","Hee hee! Moose is ready!","Let's dig and play! Moose is here!"]},
+ {id:"pip",name:"Pip",img:"char-pip.png",alt:"Pip, the grey squirrel",line:"Hi hi! I'm Pip! Let's play!",
+  lines:["Hi hi! I'm Pip! Let's play!","Wheee! Pip is ready! Let's go!","Hello, friend! Pip wants to play!"]},
+ {id:"seth",name:"Seth",img:"char-seth.png",alt:"Seth in a green sweater",line:"Hi! I'm Seth! Let's play!",
+  lines:["Hi! I'm Seth! Let's play!","Seth here! Ready when you are!","Let's go, friend! Seth will help!"]},
+ {id:"josh",name:"Josh",img:"char-josh.png",alt:"Josh in a blue t-shirt",line:"Hi! I'm Josh! Let's play!",
+  lines:["Hi! I'm Josh! Let's play!","Josh here! This will be fun!","Woo hoo! Let's play together!"]},
+ {id:"teether",name:"Teether",img:"char-teether.png",alt:"Teether, the tiny white dog with a black ear patch",line:"Yip yip! Teether is ready!",
+  lines:["Yip yip! Teether is ready!","Yip! Let's play, friend!","Teether is here! Yip yip hooray!"]}
 ];
 var LEVELS=[
  {name:"Moose Pops Up!",icon:"🐶",sticker:"Moose Digger"},
@@ -302,6 +338,31 @@ var LEVELS=[
  {name:"Make a Wish!",icon:"🫙",sticker:"Wish Maker"}
 ];
 var PRAISE=["Great job! 🎉","You did it! ⭐","Wonderful! 🌈","Hooray! 🎈","Super helping! 💛"];
+/* Pip says something different each time — lines rotate through a shuffled
+   deck, so the same praise never repeats back to back. */
+var PIP_CATCH=["Hooray! An acorn caught! Pip cheers! 🐿️",
+ "Wheee! You caught it! Pip is so happy! 🐿️",
+ "Yippee! Another acorn for Pip! 🐿️",
+ "You did it! Pip does a happy wiggle! 🐿️",
+ "Super catching! Pip says thank you! 🐿️",
+ "Got it! Pip's tail is wiggling! 🐿️"];
+var PIP_CATCH_DONE=["⭐ Hooray! Five acorns caught! Pip cheers! 🐿️",
+ "⭐ Wheee! Five acorns! Pip is so proud of you! 🐿️",
+ "⭐ Yippee! You caught them all! Thank you, helper! 🐿️"];
+var PIP_CATCH_MISS=["Oops, it bounced away! Next one! 👀",
+ "So close! Pip will drop another one! 🐿️",
+ "Bounce! Watch the next acorn! 👀"];
+var PIP_FLIP=["Hooray! An acorn for Pip! {n} to go!",
+ "Yippee! You found one! {n} to go!",
+ "Wheee! Pip is so excited! {n} to go!",
+ "You found it! Pip does a happy wiggle! {n} to go!"];
+var PIP_FLIP_DONE=["⭐ Hooray! Pip found three acorns! Thank you, helper! 🐿️",
+ "⭐ Wheee! Three acorns for Pip! You are a super finder! 🐿️",
+ "⭐ Yippee! Pip has all three acorns! Thank you, friend! 🐿️"];
+var PIP_FLIP_MISS=["No acorn there! Flip another leaf or rock! 👀",
+ "Not there! Pip says, keep looking! 🐿️",
+ "Ooh, so close! Flip another leaf or rock! 👀",
+ "No acorn under that one! Try again, friend! 🐿️"];
 var level=0,stars=0,timers=[],audioCtx=null,levelDone=false,started=false;
 var helper=HELPERS[0],voiceOn=true,musicOn=true,soundOn=true,musicTimer=null,musicStep=0;
 var stickers=[];
@@ -311,6 +372,19 @@ function every(fn,ms){var t=setInterval(fn,ms);timers.push(t);return t}
 function clearTimers(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
+/* Rotating line picker: shuffled deck, reshuffled when empty, never the
+   same line twice in a row (even across a reshuffle). */
+var lineDecks={};
+function nextLine(key,lines){
+ var d=lineDecks[key];
+ if(!d||!d.queue.length){
+  var last=d?d.last:null,q=shuffle(lines);
+  if(q.length>1&&q[0]===last){var t=q[0];q[0]=q[1];q[1]=t}
+  d=lineDecks[key]={queue:q,last:last};
+ }
+ var line=d.queue.shift();d.last=line;return line;
+}
+function pickPraise(){return nextLine("praise",PRAISE)}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 stickers=load("raeStickers",[]);
@@ -339,16 +413,30 @@ function startMusic(){stopMusic();if(!musicOn)return;
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 document.addEventListener("pointerdown",function(){ensureAudio();tapSound();try{if(window.speechSynthesis&&window.speechSynthesis.resume)window.speechSynthesis.resume()}catch(e){}});
 /* ---- Spoken instructions ---- */
+/* One voice per character, all from the device voice: Pip is high and
+   quick like a little squirrel, Teether a tiny yip just below Pip, Moose
+   low and goofy, Ace steady, Rae bright like a kid, Seth a little lower
+   and calmer, Josh bouncy in between, narrator in the middle. */
+var VOICES={
+ narrator:{pitch:1.25,rate:.92},
+ pip:{pitch:1.85,rate:1.12},
+ teether:{pitch:1.65,rate:1.08},
+ rae:{pitch:1.45,rate:1.0},
+ josh:{pitch:1.35,rate:1.05},
+ seth:{pitch:1.15,rate:.98},
+ ace:{pitch:.85,rate:.95},
+ moose:{pitch:.62,rate:.88}
+};
 var speechToken=0,lastSpoken="",lastSpokenAt=0;
-function speak(text){
+function speak(text,who){
  if(!voiceOn)return;
  try{
   if(!("speechSynthesis" in window))return;
   var clean=text.replace(/[^\w\s!?,.'-]/g,"").replace(/\s+/g," ").trim();
   if(!clean)return;
-  var now=Date.now();
-  if(clean===lastSpoken&&now-lastSpokenAt<400)return; /* no duplicate overlap */
-  lastSpoken=clean;lastSpokenAt=now;
+  var now=Date.now(),key=(who||"narrator")+":"+clean;
+  if(key===lastSpoken&&now-lastSpokenAt<400)return; /* no duplicate overlap */
+  lastSpoken=key;lastSpokenAt=now;
   var token=++speechToken,synth=window.speechSynthesis;
   var interrupting=!!(synth.speaking||synth.pending);
   if(interrupting)synth.cancel(); /* latest line wins; never queue a backlog */
@@ -356,8 +444,11 @@ function speak(text){
   var utter=function(){
    if(token!==speechToken||!voiceOn)return;
    var u=new SpeechSynthesisUtterance(clean);
-   u.rate=.92;u.pitch=1.25;u.volume=1;
+   var v=VOICES[who]||VOICES.narrator;
+   u.rate=v.rate;u.pitch=v.pitch;u.volume=1;
    var vs=synth.getVoices?synth.getVoices():[];
+   /* Same friendly base voice for everyone; pitch + speed make each
+      character sound like themselves on any device. */
    for(var i=0;i<vs.length;i++){if(/en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|google us english/i.test(vs[i].name)){u.voice=vs[i];break}}
    synth.speak(u);
    if(synth.resume)synth.resume();
@@ -370,10 +461,11 @@ function speak(text){
 }
 try{if("speechSynthesis" in window){window.speechSynthesis.getVoices();
  window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices()}}}catch(e){}
-function sayPrompt(text){$("prompt").textContent=text;speak(text)}
+function sayPrompt(text,who){$("prompt").textContent=text;speak(text,who)}
 /* Whatever is written at the bottom is spoken too, unless a caller passes
-   false for a fast action caption that speech would only truncate. */
-function sayFeedback(text,speakIt){$("feedback").textContent=text;if(speakIt!==false)speak(text)}
+   false for a fast action caption that speech would only truncate.
+   The optional third argument is who says it (pip/rae/ace/moose). */
+function sayFeedback(text,speakIt,who){$("feedback").textContent=text;if(speakIt!==false)speak(text,who)}
 /* ---- DOM helpers ---- */
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function bg(kind){var d=el("div","scene "+kind);d.setAttribute("aria-hidden","true");$("stage").appendChild(d);return d}
@@ -446,13 +538,13 @@ function loadLevel(){
  if(level===3||level===6)helperBadge();
  if(window.scrollTo)window.scrollTo(0,0);
 }
-function completeLevel(msg){
+function completeLevel(msg,who){
  if(levelDone)return;levelDone=true;
  if(stickers.indexOf(level)<0){stickers.push(level);save("raeStickers",stickers)}
  setStars();fanfare();confetti();
  var burst=el("div","starBurst","⭐");$("stage").appendChild(burst);
  if(runnerEl&&runnerEl.parentNode)runnerEl.parentNode.removeChild(runnerEl);runnerEl=null;
- sayFeedback(msg+" You earned the "+LEVELS[level].sticker+" sticker! ⭐",true);
+ sayFeedback(msg+" You earned the "+LEVELS[level].sticker+" sticker! ⭐",true,who);
  $("nextBtn").textContent=level<9?"Next Game "+(level+2)+" ➜":"🏆 Big Celebration!";
  $("nextBtn").classList.remove("hidden");$("replayBtn").classList.remove("hidden");
 }
@@ -466,7 +558,7 @@ function snowfall(n){for(var i=0;i<n;i++){var s=el("div","snowflake","❄");
  s.style.animationDelay=(-Math.random()*3)+"s";$("stage").appendChild(s)}}
 /* GAME 1: Moose digs / pops up */
 function level1(){
- sayPrompt("🐶 Tap Moose when he pops up! Five times!");
+ sayPrompt("🐶 Tap Moose when he pops up! Five times!","moose");
  bg("yard");
  countBadge("⭐ 0 / 5");
  var wrap=el("div","mounds");$("stage").appendChild(wrap);
@@ -478,11 +570,11 @@ function level1(){
   b.addEventListener("click",function(){
    if(levelDone)return;
    if(i===active){hits++;popSound();chime();setCount("⭐ "+hits+" / 5");
-    sayFeedback(pick(PRAISE)+" Moose giggles! 🐶");
-    if(hits>=5){b.classList.add("up");completeLevel("⭐ Moose popped up five times!")}
+    sayFeedback(pickPraise()+" Moose giggles! 🐶",true,"moose");
+    if(hits>=5){b.classList.add("up");completeLevel("⭐ Moose popped up five times!","moose")}
     else pop();
    }else{boop();b.classList.remove("puff");void b.offsetWidth;b.classList.add("puff");
-    sayFeedback("Just dirt! Watch for Moose! 👀",true)}
+    sayFeedback("Just dirt! Watch for Moose! 👀",true,"moose")}
   });
   wrap.appendChild(b);mounds.push(b);
  })(i);
@@ -526,8 +618,9 @@ function level2(){
   var tW=throwerEl.offsetWidth||(W<=540?64:92);
   var tH=throwerEl.offsetHeight||(W<=540?98:138);
   var tLeft=throwerEl.offsetLeft||(W<=540?2:4);
-  var holdRatio=thrower.id==="rae"?.42:(thrower.id==="moose"?.16:.12);
-  var holdX=thrower.id==="pip"?.68:(thrower.id==="moose"?.62:.60);
+  var kid=thrower.id==="rae"||thrower.id==="seth"||thrower.id==="josh";
+  var holdRatio=kid?.42:(thrower.id==="moose"?.16:(thrower.id==="teether"?.18:.12));
+  var holdX=(thrower.id==="pip"||thrower.id==="teether")?.68:(thrower.id==="moose"?.62:.60);
   return{W:W,aceW:aceW,
    aceHome:Math.max(66,Math.min(98,W*.13)),
    heldLeft:tLeft+tW*holdX,heldBottom:10+tH*holdRatio,
@@ -595,20 +688,20 @@ function level2(){
   },releaseAt+2800);
   later(function(){
    throws++;busy=false;setCount("🎾 "+throws+" / 3");
-   if(throws>=3)completeLevel("⭐ Ace fetched three times for "+thrower.name+"! Good boy, Ace!");
-   else{sayFeedback(pick(PRAISE)+" Ace dropped the ball at "+thrower.name+"'s feet! Throw again!",true);btn.classList.remove("hidden")}
+   if(throws>=3)completeLevel("⭐ Ace fetched three times for "+thrower.name+"! Good boy, Ace!","ace");
+   else{sayFeedback(pickPraise()+" Ace dropped the ball at "+thrower.name+"'s feet! Throw again!",true,thrower.id);btn.classList.remove("hidden")}
   },releaseAt+3400);
  });
 }
 /* GAME 3: Pip drops acorns, catch in basket */
 function level3(){
- sayPrompt("🐿️ Move the basket! Catch five acorns!");
+ sayPrompt("🐿️ Move the basket! Catch five acorns!","pip");
  bg("oak");
  countBadge("🌰 0 / 5");
  var pip=el("img","actor");pip.id="pipTop";pip.src="char-pip.png";
  pip.alt="Pip the grey squirrel";$("stage").appendChild(pip);
  var basket=el("div","","🧺");basket.id="basket";$("stage").appendChild(basket);
- var lanes=[20,50,80],lane=1,caught=0;
+ var lanes=[20,50,80],lane=Math.floor(Math.random()*3),caught=0; /* random start lane each replay */
  function place(){basket.style.left=lanes[lane]+"%"}
  place();
  var row=el("div","laneBtns");$("controls").appendChild(row);
@@ -633,9 +726,9 @@ function level3(){
    if(a.parentNode)a.parentNode.removeChild(a);
    if(levelDone)return;
    if(aLane===lane){caught++;chime();setCount("🌰 "+caught+" / 5");
-    if(caught>=5){completeLevel("⭐ Hooray! Five acorns caught! Pip cheers! 🐿️");return}
-    sayFeedback("Hooray! An acorn caught! Pip cheers! 🐿️",true);
-   }else{boop();sayFeedback("Oops, it bounced away! Next one! 👀",true)}
+    if(caught>=5){completeLevel(nextLine("pipCatchDone",PIP_CATCH_DONE),"pip");return}
+    sayFeedback(nextLine("pipCatch",PIP_CATCH),true,"pip");
+   }else{boop();sayFeedback(nextLine("pipCatchMiss",PIP_CATCH_MISS),true,"pip")}
    later(drop,420);
   },2650);
  }
@@ -650,7 +743,10 @@ function level4(){
  /* Squares stay in the upper stage; the bottom lane is reserved so the
      running helper is always fully visible, never behind a square. */
  var spots=shuffle([{x:3,y:2},{x:38,y:2},{x:20,y:31},{x:70,y:30}]);
- var items=shuffle(all).map(function(it,i){it.x=spots[i].x;it.y=spots[i].y;return it});
+ var items=shuffle(all).map(function(it,i){
+  it.x=Math.max(1,Math.min(70,spots[i].x+Math.round(Math.random()*8-4))); /* 84px target stays on stage */
+  it.y=Math.max(1,Math.min(34,spots[i].y+Math.round(Math.random()*6-3)));
+  return it});
  var order=shuffle(items.map(function(_,i){return i}));
  var step=0;countBadge("❄ 0 / 4");
  function prompt(prefix){sayPrompt((prefix?prefix+" ":"")+"❄️ Can you find "+items[order[step]].name+"?")}
@@ -663,7 +759,7 @@ function level4(){
    if(levelDone||b.classList.contains("found"))return;
    if(i===order[step]){b.classList.add("found");chime();step++;setCount("❄ "+step+" / 4");
     if(step>=4)completeLevel("⭐ Snowy treasures found!");
-    else{var praise=pick(PRAISE);sayFeedback(praise,false);prompt(praise)}
+    else{var praise=pickPraise();sayFeedback(praise,false);prompt(praise)}
    }else{boop();b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
     sayFeedback("Good try! Look for "+items[order[step]].name+".",true)}
   });
@@ -677,11 +773,15 @@ function level5(){
  var frame=el("div","fortFrame");$("stage").appendChild(frame);
  countBadge("🏰 0 / 4");
  var pieces=[
-  {id:"blanket",name:"red blanket",x:8,y:14},
-  {id:"blanketBlue",name:"blue blanket",x:70,y:14},
-  {id:"pillow",name:"pillow",x:20,y:44},
-  {id:"flashlight",name:"flashlight",x:62,y:44}
+  {id:"blanket",name:"red blanket"},
+  {id:"blanketBlue",name:"blue blanket"},
+  {id:"pillow",name:"pillow"},
+  {id:"flashlight",name:"flashlight"}
  ];
+ /* Slot spots shuffle among the pieces, so the fort builds differently
+    every replay. Tray order shuffles too (below). */
+ shuffle([{x:8,y:14},{x:70,y:14},{x:20,y:44},{x:62,y:44}]).forEach(function(sp,i){
+  pieces[i].x=sp.x;pieces[i].y=sp.y});
  var placed=0,selected=null;
  var slots={},items={};
  pieces.forEach(function(p){
@@ -737,7 +837,7 @@ function level5(){
     var i=el("img");i.src=p[0];i.alt=p[1];row.appendChild(i)});
    $("stage").appendChild(row);
    completeLevel("⭐ The fort is built! Cozy!");
-  }else sayFeedback(pick(PRAISE)+" "+(4-placed)+" to go!");
+  }else sayFeedback(pickPraise()+" "+(4-placed)+" to go!");
  }
 }
 /* GAME 6: memory cards */
@@ -745,7 +845,7 @@ function level6(){
  sayPrompt("🃏 Memory cards! Tap two cards. Find the matching pairs!");
  bg("cozy");
  countBadge("🃏 0 / 3");
- var kinds=shuffle(["mitten","duck","stick"]);
+ var kinds=shuffle(["mitten","boot","duck","ball","acorn","stick","blanket","pillow","flashlight"]).slice(0,3); /* new pictures each replay */
  var deck=shuffle(kinds.concat(kinds));
  var grid=el("div","memGrid");$("stage").appendChild(grid);
  var open=[],matched=0,busy=false;
@@ -763,7 +863,7 @@ function level6(){
      a.classList.add("matched");c.classList.add("matched");
      matched++;chime();setCount("🃏 "+matched+" / 3");busy=false;
      if(matched>=3)completeLevel("⭐ All pairs matched! Memory star!");
-     else sayFeedback(pick(PRAISE)+" A match!");
+     else sayFeedback(pickPraise()+" A match!");
     },420);
    }else{
     later(function(){
@@ -791,14 +891,15 @@ function level7(){
   if(levelDone)return;
   var f=el("button","flakeBtn","❄");f.type="button";
   f.setAttribute("aria-label","snowflake");
-  f.style.left=(2+Math.random()*86)+"%";
+  f.style.left=(2+Math.random()*66)+"%"; /* 92px flake target stays on stage */
+  f.style.fontSize=(52+Math.random()*22)+"px";
   f.style.animationDuration=(3.8+Math.random()*1.8)+"s";
   var done=false;
   f.addEventListener("click",function(){
    if(done||levelDone)return;done=true;
    f.classList.add("caught");f.textContent="⭐";caught++;
    popSound();setCount("❄ "+caught+" / 8");
-   sayFeedback(pick(PRAISE));
+   sayFeedback(pickPraise());
    later(function(){if(f.parentNode)f.parentNode.removeChild(f)},420);
    if(caught>=8)completeLevel("⭐ Eight snowflakes caught!");
    else spawn();
@@ -840,7 +941,7 @@ function level8(){
  var defaults={},regions=[];
  var nodes=wrap.querySelectorAll?wrap.querySelectorAll("[data-region]"):[];
  for(var i=0;i<nodes.length;i++){regions.push(nodes[i]);defaults[nodes[i].getAttribute("data-region")]=nodes[i].getAttribute("fill")}
- var colors=["#E0002B","#FF8A00","#FFC400","#7ED957","#29C5FF","#B388FF","#FF8AC2","#FFFFFF","#000000"];
+ var colors=shuffle(["#E0002B","#FF8A00","#FFC400","#7ED957","#29C5FF","#B388FF","#FF8AC2","#FFFFFF","#000000"]); /* palette order changes each replay */
  var chosen=colors[0],colored={};
  var pal=el("div","palette");$("stage").appendChild(pal);
  colors.forEach(function(c,i){
@@ -860,13 +961,13 @@ function level8(){
    colored[r.getAttribute("data-region")]=true;
    var n=Object.keys(colored).length;
    setCount("🎨 "+n+" colored");
-   sayFeedback(pick(PRAISE));
+   sayFeedback(pickPraise());
   });
  });
  var canonBtn=el("button","btn white","↺ Rae's real colors");canonBtn.type="button";canonBtn.id="canonBtn";
  canonBtn.addEventListener("click",function(){
   regions.forEach(function(r){r.setAttribute("fill",defaults[r.getAttribute("data-region")])});
-  chime();sayFeedback("Green jacket, red duck boots! That's Rae! 💚",true);
+  chime();sayFeedback("Green jacket, red duck boots! That's Rae! 💚",true,"rae");
  });
  $("controls").appendChild(canonBtn);
  var doneBtn=el("button","btn green big","⭐ I'm done!");doneBtn.type="button";doneBtn.id="colorDoneBtn";
@@ -879,7 +980,7 @@ function level8(){
 
 /* GAME 9: help Pip find acorns — flip the leaves */
 function level9(){
- sayPrompt("🌰 Help Pip find the acorns! Tap a leaf or a rock to flip it over. Find three acorns!");
+ sayPrompt("🌰 Help Pip find the acorns! Tap a leaf or a rock to flip it over. Find three acorns!","pip");
  bg("yard");
  countBadge("🌰 0 / 3");
  var wrap=el("div","flipWrap");$("stage").appendChild(wrap);
@@ -888,7 +989,7 @@ function level9(){
  pip.appendChild(pimg);pip.appendChild(el("div","","Pip needs<br>3 acorns!"));
  wrap.appendChild(pip);
  var grid=el("div","flipGrid");wrap.appendChild(grid);
- var covers=["🍃","🍂","🪨","🍃","🪨","🍂"];
+ var covers=shuffle(["🍃","🍂","🪨","🍃","🪨","🍂"]);
  var hides=shuffle([true,true,true,false,false,false]);
  var decoys=shuffle(["🍄","🌸","🐞"]);
  var found=0,decoyI=0;
@@ -905,11 +1006,11 @@ function level9(){
    b.classList.add("flipped");popSound();
    if(hasAcorn){
     b.classList.add("found");found++;chime();setCount("🌰 "+found+" / 3");
-    if(found>=3)later(function(){completeLevel("⭐ Hooray! Pip found three acorns! Thank you, helper! 🐿️")},650);
-    else sayFeedback("Hooray! An acorn for Pip! "+(3-found)+" to go!",true);
+    if(found>=3)later(function(){completeLevel(nextLine("pipFlipDone",PIP_FLIP_DONE),"pip")},650);
+    else sayFeedback(nextLine("pipFlip",PIP_FLIP).replace("{n}",3-found),true,"pip");
    }else{
     boop();
-    sayFeedback("No acorn there! Flip another leaf or rock! 👀",true);
+    sayFeedback(nextLine("pipFlipMiss",PIP_FLIP_MISS),true,"pip");
    }
   });
  });
@@ -927,7 +1028,9 @@ function level10(){
   '<g id="jarSlips"></g></svg>');
  jar.setAttribute("aria-label","wish jar");
  $("stage").appendChild(jar);
- var spots=shuffle([{x:6,y:8},{x:76,y:6},{x:38,y:4},{x:14,y:38},{x:72,y:40}]);
+ var spots=shuffle([{x:4,y:6},{x:76,y:5},{x:36,y:3},{x:8,y:36},{x:74,y:38},{x:24,y:16},{x:60,y:18}]).slice(0,5)
+  .map(function(sp){return{x:Math.max(2,Math.min(68,sp.x+Math.round(Math.random()*8-4))), /* 92px star stays on stage */
+   y:Math.max(2,Math.min(42,sp.y+Math.round(Math.random()*6-3)))}});
  var wished=0;
  spots.forEach(function(sp,i){
   var b=el("button","wishStar","⭐");b.type="button";
@@ -965,7 +1068,7 @@ function level10(){
    },820);
    if(wished>=5){
     later(function(){completeLevel("⭐ Five wishes in the jar! Your wishes sparkle! ✨")},900);
-   }else sayFeedback(pick(PRAISE)+" A wish for the jar! ✨");
+   }else sayFeedback(pickPraise()+" A wish for the jar! ✨");
   });
   $("stage").appendChild(b);
  });
@@ -1001,7 +1104,7 @@ function renderHelpers(){
   var img=el("img");img.src=h.img;img.alt=h.alt;
   b.appendChild(img);b.appendChild(el("span","",h.name));
   b.addEventListener("click",function(){
-   helper=h;save("raeHelper",h.id);renderHelpers();chime();speak(h.line);
+   helper=h;save("raeHelper",h.id);renderHelpers();chime();speak(nextLine("helper-"+h.id,h.lines||[h.line]),h.id);
   });
   wrap.appendChild(b);
  });
