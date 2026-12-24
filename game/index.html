@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Help Moose Find the Fancy Stick! Game for Kids | Rae's Tales with Tails</title>
+<meta name="description" content="A gentle free tap-to-find game for kids with Rae, Ace and Moose. Find the fancy stick, mitten, wish slip and more. No ads, no chat, no purchases.">
+<meta name="theme-color" content="#0284C7">
+<link rel="canonical" href="https://raestaleswithtails.com/game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rae's Tales with Tails">
+<meta property="og:title" content="Help Moose Find the Fancy Stick!">
+<meta property="og:description" content="A gentle free tap-to-find game for kids with Rae, Ace and Moose. No ads, no chat, no purchases.">
+<meta property="og:url" content="https://raestaleswithtails.com/game/">
+<meta property="og:image" content="https://raestaleswithtails.com/art/hero-trio-pip.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:16px;font-family:"Arial Rounded MT Bold","Helvetica Rounded",system-ui,sans-serif;background:linear-gradient(180deg,#0077E6,#29C5FF 60%,#7FE3FF);color:#0B2A5B;min-height:100vh}
+.card{max-width:720px;margin:0 auto;background:#fff;border:5px solid #0B2A5B;border-radius:32px;padding:20px;box-shadow:8px 8px 0 #E0002B;text-align:center}
+h1{font-size:clamp(28px,7vw,44px);margin:6px 0;line-height:1.1}
+.stars{font-size:32px;letter-spacing:6px;min-height:42px}
+.prompt{font-size:clamp(20px,5vw,28px);font-weight:800;margin:10px 0}
+.scene{position:relative;border:4px solid #0B2A5B;border-radius:24px;overflow:hidden;background:#dff4ff}
+.scene img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.item{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid rgba(11,42,91,.25);background:rgba(255,255,255,.55);font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.item:active{transform:scale(1.15)}
+.item.found{background:#FFC400;border-color:#0B2A5B;transform:scale(1.2)}
+.item.wrong{animation:wiggle .35s}
+@keyframes wiggle{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.btn{display:inline-block;margin:10px 4px;padding:16px 26px;border-radius:999px;border:4px solid #0B2A5B;background:#FFC400;color:#0B2A5B;font:inherit;font-size:22px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #0B2A5B}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0B2A5B}
+.btn.green{background:#7ED957}.btn.white{background:#fff}
+.tray{font-size:30px;letter-spacing:8px;margin:8px 0;min-height:40px}
+.tray .done{opacity:1}.tray .todo{opacity:.3;filter:grayscale(1)}
+.match{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.match button{font-size:52px;padding:22px 0;border-radius:22px;border:4px solid #0B2A5B;background:#FFF3C4;cursor:pointer}
+.match button.picked{background:#FFC400}.match button.done{background:#7ED957;opacity:.75}
+.note{font-size:16px;line-height:1.5}
+.hidden{display:none}
+.celebrate{font-size:clamp(24px,6vw,36px);font-weight:800}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="stars" id="stars" aria-label="Stars earned">☆☆☆</div>
+  <h1>Help Moose Find<br>the Fancy Stick!</h1>
+
+  <div id="start">
+    <img src="../art/moose.jpg" alt="Moose, the saddleback black-and-tan German Shepherd" width="160" height="160" style="border-radius:50%;border:5px solid #FFC400;object-fit:cover">
+    <p class="prompt">Moose hid his favorite things!<br>Tap what Rae asks for.</p>
+    <button class="btn green" id="playBtn" type="button">▶ Play</button>
+    <p class="note"><strong>For grown-ups:</strong> free game, no ads, no chat, no purchases, no data collection. Add to Home Screen to play like an app. New stories every Wednesday at raestaleswithtails.com</p>
+  </div>
+
+  <div id="game" class="hidden">
+    <p class="prompt" id="prompt" aria-live="polite"></p>
+    <div class="tray" id="tray" aria-hidden="true"></div>
+    <div class="scene" id="scene"><img id="sceneImg" src="" alt=""></div>
+    <p class="note" id="feedback" aria-live="polite"></p>
+  </div>
+
+  <div id="match" class="hidden">
+    <p class="prompt">Matching time! Tap two that are the same.</p>
+    <div class="match" id="matchGrid"></div>
+    <p class="note" id="matchFeedback" aria-live="polite"></p>
+  </div>
+
+  <div id="win" class="hidden">
+    <p class="celebrate">🎉 You found the fancy stick!</p>
+    <img src="../art/hero-trio-pip.jpg" alt="Rae, Ace, Moose and Pip together under the oak tree" style="width:100%;border-radius:24px;border:4px solid #0B2A5B">
+    <p class="prompt">Great helping, friend! ⭐⭐⭐</p>
+    <button class="btn green" id="againBtn" type="button">Play again</button>
+    <a class="btn white" href="../">Watch a story</a>
+  </div>
+</div>
+
+<script>
+"use strict";
+var SCENES=[
+ {img:"../art/watch-snow.jpg",alt:"Rae in the snow with Ace the white German Shepherd and Moose the saddleback German Shepherd guarding a red mitten",
+  items:[{id:"mitten",emoji:"🧤",name:"the red mitten",x:46,y:72},{id:"boot",emoji:"🥾",name:"the duck boot",x:16,y:86},{id:"stick",emoji:"🪵",name:"the fancy stick",x:82,y:88}]},
+ {img:"../art/listen-cozy.jpg",alt:"Rae with the wish jar indoors, Moose sitting beside her and Ace curled up asleep",
+  items:[{id:"slip",emoji:"📜",name:"the wish slip",x:42,y:66},{id:"blanket",emoji:"🛋️",name:"the cozy blanket",x:86,y:62},{id:"flashlight",emoji:"🔦",name:"the flashlight",x:12,y:88}]},
+ {img:"../art/hero-trio-pip.jpg",alt:"Rae, Ace, Moose and Pip together on the grass under the oak tree",
+  items:[{id:"stick2",emoji:"🪵",name:"the fancy stick",x:62,y:92},{id:"acorn",emoji:"🌰",name:"Pip's acorn",x:88,y:78},{id:"duck",emoji:"🦆",name:"the yellow duck",x:38,y:84}]}
+];
+var PRAISE=["You found it! 🎉","Great eyes! ⭐","Hooray! Moose is so happy! 🐶","Yes! Great helping! 💛"];
+var sceneIdx=0,itemIdx=0,stars=0,audioCtx=null;
+function $(id){return document.getElementById(id)}
+function tone(freq,dur,delay){try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+(delay||0);
+  o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur);
+}catch(e){}}
+function chime(){tone(659,.25,0);tone(784,.25,.12);tone(1047,.4,.24)}
+function boop(){tone(330,.18,0)}
+function fanfare(){[523,659,784,1047].forEach(function(f,i){tone(f,.35,i*.15)})}
+function setStars(){$("stars").textContent="★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars)}
+function show(id){["start","game","match","win"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+function startGame(){sceneIdx=0;itemIdx=0;stars=0;setStars();show("game");loadScene()}
+function loadScene(){
+  var sc=SCENES[sceneIdx];
+  $("sceneImg").src=sc.img;$("sceneImg").alt=sc.alt;
+  document.querySelectorAll(".item").forEach(function(el){el.remove()});
+  sc.items.forEach(function(it,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="item";b.textContent=it.emoji;
+    b.style.left=it.x+"%";b.style.top=it.y+"%";
+    b.setAttribute("aria-label",it.name);
+    b.addEventListener("click",function(){tapItem(it,i,b)});
+    $("scene").appendChild(b);
+  });
+  updatePrompt();
+}
+function updatePrompt(){
+  var sc=SCENES[sceneIdx];
+  $("prompt").textContent="Can you find "+sc.items[itemIdx].name+"?";
+  $("tray").innerHTML=sc.items.map(function(it,i){
+    return '<span class="'+(i<itemIdx?"done":"todo")+'">'+it.emoji+"</span>";
+  }).join("");
+}
+function tapItem(it,i,btn){
+  if(i<itemIdx)return;
+  if(i===itemIdx){
+    btn.classList.add("found");chime();
+    $("feedback").textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+    itemIdx++;
+    if(itemIdx>=SCENES[sceneIdx].items.length){
+      stars++;setStars();
+      setTimeout(function(){
+        sceneIdx++;itemIdx=0;$("feedback").textContent="";
+        if(sceneIdx<SCENES.length){loadScene()}else{startMatch()}
+      },900);
+    }else{updatePrompt()}
+  }else{
+    btn.classList.remove("wrong");void btn.offsetWidth;btn.classList.add("wrong");boop();
+    $("feedback").textContent="Good try! Look for "+SCENES[sceneIdx].items[itemIdx].name+".";
+  }
+}
+var matchFirst=null,matchDone=0;
+function startMatch(){
+  show("match");matchFirst=null;matchDone=0;
+  var pairs=["🪵","🧤","🦆"],deck=pairs.concat(pairs);
+  for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}
+  var grid=$("matchGrid");grid.innerHTML="";
+  deck.forEach(function(e){
+    var b=document.createElement("button");b.type="button";b.textContent=e;
+    b.setAttribute("aria-label","match card "+e);
+    b.addEventListener("click",function(){tapMatch(e,b)});
+    grid.appendChild(b);
+  });
+}
+function tapMatch(e,btn){
+  if(btn.classList.contains("done")||btn===matchFirst)return;
+  btn.classList.add("picked");boop();
+  if(!matchFirst){matchFirst=btn;matchFirst.dataset.e=e;return}
+  if(matchFirst.dataset.e===e){
+    btn.classList.add("done");matchFirst.classList.add("done");chime();
+    $("matchFeedback").textContent="A match! 🎉";matchFirst=null;matchDone++;
+    if(matchDone>=3){setTimeout(function(){fanfare();show("win")},800)}
+  }else{
+    var first=matchFirst;matchFirst=null;
+    $("matchFeedback").textContent="Good try! Try again.";
+    setTimeout(function(){btn.classList.remove("picked");first.classList.remove("picked")},600);
+  }
+}
+$("playBtn").addEventListener("click",function(){chime();startGame()});
+$("againBtn").addEventListener("click",startGame);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
