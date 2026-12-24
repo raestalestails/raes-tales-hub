@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Help Moose Find the Fancy Stick! Animated Game for Kids | Rae's Tales with Tails</title>
-<meta name="description" content="Animated free game for kids with Rae, Ace, Moose and Pip. Moose pops up, Ace fetches, Pip drops acorns. No ads, no chat, no purchases.">
+<meta name="description" content="Big animated free game for kids with Rae, Ace, Moose and Pip. 8 mini-games, spoken instructions, stickers. No ads, no chat, no purchases.">
 <meta name="theme-color" content="#0284C7">
 <link rel="canonical" href="https://raestaleswithtails.com/game/">
 <meta property="og:title" content="Help Moose Find the Fancy Stick!">
-<meta property="og:description" content="Animated tap-and-play game for kids. No ads, no chat, no purchases.">
+<meta property="og:description" content="8 animated mini-games for kids. No ads, no chat, no purchases.">
 <meta property="og:url" content="https://raestaleswithtails.com/game/">
 <meta property="og:image" content="https://raestaleswithtails.com/art/hero-trio-pip.jpg">
 <link rel="manifest" href="manifest.json">
@@ -17,78 +17,134 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-body{margin:0;padding:12px;font-family:"Arial Rounded MT Bold","Helvetica Rounded",system-ui,sans-serif;background:linear-gradient(180deg,#0077E6,#29C5FF 60%,#7FE3FF);color:#0B2A5B;min-height:100vh;overflow-x:hidden}
-.card{max-width:780px;margin:0 auto;background:#fff;border:5px solid #0B2A5B;border-radius:32px;padding:16px;box-shadow:8px 8px 0 #E0002B;text-align:center;position:relative}
-h1{font-size:clamp(26px,6.5vw,42px);margin:4px 0;line-height:1.1}
-.level{font-size:clamp(18px,4.5vw,24px);font-weight:800;margin:6px 0 2px}
-.stars{font-size:30px;letter-spacing:5px;min-height:38px}
-.progress{height:22px;border:3px solid #0B2A5B;border-radius:999px;background:#E8F6FF;overflow:hidden;margin:6px 0 10px}
-.progress div{height:100%;width:0;background:repeating-linear-gradient(45deg,#FFC400 0 16px,#FFD54F 16px 32px);transition:width .4s}
-.prompt{font-size:clamp(26px,7vw,40px);font-weight:900;margin:8px 0;line-height:1.15;background:#FFF3C4;border:4px solid #0B2A5B;border-radius:20px;padding:10px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;padding:10px;font-family:"Arial Rounded MT Bold","Helvetica Rounded",system-ui,sans-serif;background:linear-gradient(180deg,#0077E6,#29C5FF 55%,#A8ECFF);color:#0B2A5B;min-height:100vh;overflow-x:hidden}
+.card{max-width:820px;margin:0 auto;background:#fff;border:5px solid #0B2A5B;border-radius:32px;padding:14px;box-shadow:8px 8px 0 #E0002B;text-align:center;position:relative;animation:cardIn .45s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
+.level{font-size:clamp(17px,4.5vw,23px);font-weight:800;margin:4px 0}
+.stars{font-size:26px;letter-spacing:3px;min-height:34px}
+.map{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.map button{width:46px;height:46px;border-radius:50%;border:3px solid #0B2A5B;background:#E8F6FF;font:inherit;font-size:20px;font-weight:900;cursor:pointer;padding:0}
+.map button.done{background:#7ED957}.map button.now{background:#FFC400;transform:scale(1.18);box-shadow:0 0 0 4px #FFF3C4}
+.map button:disabled{opacity:.45;cursor:default}
+.progress{height:20px;border:3px solid #0B2A5B;border-radius:999px;background:#E8F6FF;overflow:hidden;margin:6px 0 8px}
+.progress div{height:100%;width:0;background:repeating-linear-gradient(45deg,#FFC400 0 16px,#FFD54F 16px 32px);transition:width .5s}
+.toggles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.toggles button{border:3px solid #0B2A5B;border-radius:999px;background:#fff;font:inherit;font-size:16px;font-weight:900;padding:9px 14px;cursor:pointer;min-height:48px}
+.toggles button.off{opacity:.45;text-decoration:line-through}
+.prompt{font-size:clamp(25px,6.8vw,39px);font-weight:900;margin:8px 0;line-height:1.15;background:#FFF3C4;border:4px solid #0B2A5B;border-radius:20px;padding:10px;animation:popIn .35s ease}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 .feedback{font-size:clamp(20px,5vw,28px);font-weight:800;min-height:38px;margin:8px 0}
-.btn{display:inline-block;margin:10px 4px;padding:18px 30px;border-radius:999px;border:4px solid #0B2A5B;background:#FFC400;color:#0B2A5B;font:inherit;font-size:24px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #0B2A5B}
+.btn{display:inline-block;margin:8px 4px;padding:16px 28px;border-radius:999px;border:4px solid #0B2A5B;background:#FFC400;color:#0B2A5B;font:inherit;font-size:23px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #0B2A5B;min-height:64px}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0B2A5B}
-.btn.green{background:#7ED957}.btn.white{background:#fff}.btn.big{font-size:30px;padding:20px 38px}
+.btn.green{background:#7ED957}.btn.white{background:#fff}.btn.big{font-size:29px;padding:18px 36px}
 .hidden{display:none!important}
 .note{font-size:16px;line-height:1.5}
-.stage{position:relative;border:4px solid #0B2A5B;border-radius:24px;overflow:hidden;background:#dff4ff;min-height:380px}
+.stage{position:relative;border:4px solid #0B2A5B;border-radius:24px;overflow:hidden;background:#dff4ff;min-height:400px;animation:popIn .35s ease;touch-action:none}
 .stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .actor{position:absolute;border-radius:50%;border:5px solid #fff;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:3}
-.count{position:absolute;top:10px;right:12px;z-index:6;background:#FFC400;border:3px solid #0B2A5B;border-radius:999px;padding:6px 16px;font-size:24px;font-weight:900}
-/* Level 1 mounds */
-.mounds{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:space-around;z-index:4}
-.mound{position:relative;width:30%;max-width:190px;height:150px;border:0;background:none;cursor:pointer;padding:0}
-.mound .dirt{position:absolute;left:0;right:0;bottom:0;height:74px;background:radial-gradient(ellipse at 50% 20%,#A9713B,#7A4A21 70%);border:4px solid #0B2A5B;border-radius:50% 50% 18px 18px}
-.mound img{position:absolute;left:50%;bottom:44px;width:118px;height:118px;margin-left:-59px;border-radius:50%;border:5px solid #fff;object-fit:cover;transform:translateY(90px) scale(.6);opacity:0;transition:transform .28s cubic-bezier(.2,1.6,.4,1),opacity .2s;pointer-events:none}
-.mound.up img{transform:translateY(0) scale(1);opacity:1;animation:dig .5s ease-in-out infinite alternate}
+.count{position:absolute;top:10px;right:12px;z-index:8;background:#FFC400;border:3px solid #0B2A5B;border-radius:999px;padding:6px 16px;font-size:24px;font-weight:900}
+.helperBadge{position:absolute;top:10px;left:12px;z-index:8;width:64px;height:64px;border-radius:50%;border:4px solid #FFC400;object-fit:cover;background:#fff;animation:bounce 1s ease-in-out infinite alternate}
+.helpers{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.helpers button{border:4px solid #0B2A5B;border-radius:22px;background:#E8F6FF;padding:8px;cursor:pointer;font:inherit;font-weight:900;font-size:18px;min-width:104px;min-height:118px}
+.helpers button img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;margin:0 auto 4px}
+.helpers button.sel{background:#FFC400;transform:scale(1.07);box-shadow:0 5px 0 #0B2A5B}
+.mounds{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:space-around;z-index:4}
+.mound{position:relative;width:30%;max-width:200px;height:170px;border:0;background:none;cursor:pointer;padding:0}
+.mound .dirt{position:absolute;left:0;right:0;bottom:0;height:80px;background:radial-gradient(ellipse at 50% 20%,#A9713B,#7A4A21 70%);border:4px solid #0B2A5B;border-radius:50% 50% 18px 18px}
+.mound img{position:absolute;left:50%;bottom:48px;width:132px;height:132px;margin-left:-66px;border-radius:50%;border:5px solid #fff;object-fit:cover;transform:translateY(100px) scale(.6);opacity:0;transition:transform .28s cubic-bezier(.2,1.6,.4,1),opacity .2s;pointer-events:none}
+.mound.up img{transform:translateY(0) scale(1);opacity:1;animation:dig .45s ease-in-out infinite alternate}
 .mound.puff .dirt{animation:wiggle .35s}
 @keyframes dig{from{rotate:-4deg}to{rotate:4deg}}
-@keyframes wiggle{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-/* Level 2 fetch */
-#aceRunner{left:4%;bottom:34px;width:150px;height:150px;transition:left 1.15s ease-in-out}
-#aceRunner.running{animation:runbob .22s ease-in-out infinite alternate}
-@keyframes runbob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-16px) rotate(3deg)}}
-#fetchBall{position:absolute;left:16%;bottom:56px;width:64px;height:64px;z-index:4;transition:left 1s ease-in-out,bottom .5s ease-in-out}
-#fetchBall svg,.findItem svg,.stickBtn svg{width:100%;height:100%;pointer-events:none}
-/* Level 3 catch */
-#pipTop{left:50%;top:8px;width:120px;height:120px;margin-left:-60px;animation:sway 1.2s ease-in-out infinite alternate}
+@keyframes wiggle{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#aceRunner{left:3%;bottom:30px;width:168px;height:168px;transition:left 1.1s ease-in-out}
+#aceRunner.running{animation:runbob .2s ease-in-out infinite alternate}
+@keyframes runbob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-18px) rotate(3deg)}}
+#fetchBall{position:absolute;left:15%;bottom:54px;width:70px;height:70px;z-index:4;transition:left .95s ease-in-out,bottom .45s ease-in-out}
+svg{pointer-events:none}
+#fetchBall svg,.findItem svg,.stickBtn svg,.acorn svg,.fortItem svg,.slot svg,.memCard svg{width:100%;height:100%}
+#pipTop{left:50%;top:6px;width:132px;height:132px;margin-left:-66px;animation:sway 1.1s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.acorn{position:absolute;top:120px;width:58px;height:58px;z-index:4;transition:top 2.1s linear}
-.acorn svg{width:100%;height:100%}
-#basket{position:absolute;bottom:14px;width:120px;height:74px;margin-left:-60px;z-index:5;transition:left .25s;background:#B5651D;border:4px solid #0B2A5B;border-radius:8px 8px 34px 34px;font-size:34px;line-height:64px}
+.acorn{position:absolute;top:128px;width:62px;height:62px;z-index:4;transition:top 2s linear}
+#basket{position:absolute;bottom:12px;width:132px;height:82px;margin-left:-66px;z-index:5;transition:left .22s;background:#B5651D;border:4px solid #0B2A5B;border-radius:8px 8px 36px 36px;font-size:38px;line-height:70px;cursor:pointer}
 .laneBtns{display:flex;justify-content:center;gap:18px}
-.laneBtns button{font-size:36px;padding:14px 34px}
-/* Level 4 snow */
-.snowflake{position:absolute;top:-30px;color:#fff;font-size:28px;z-index:5;animation:fall linear infinite;text-shadow:0 1px 3px #0284C7;pointer-events:none}
-@keyframes fall{to{transform:translateY(440px) rotate(240deg)}}
-.findItem{position:absolute;width:92px;height:92px;border-radius:50%;border:4px solid #0B2A5B;background:#fff;padding:10px;cursor:pointer;z-index:4;box-shadow:0 5px 0 rgba(11,42,91,.6);animation:bounce 1s ease-in-out infinite alternate}
+.laneBtns button{font-size:36px;padding:12px 36px;min-width:96px;min-height:72px}
+.snowflake{position:absolute;top:-34px;color:#fff;font-size:30px;z-index:5;animation:fall linear infinite;text-shadow:0 1px 3px #0284C7;pointer-events:none}
+@keyframes fall{to{transform:translateY(470px) rotate(240deg)}}
+.findItem{position:absolute;width:100px;height:100px;border-radius:50%;border:4px solid #0B2A5B;background:#fff;padding:11px;cursor:pointer;z-index:4;box-shadow:0 5px 0 rgba(11,42,91,.6);animation:bounce .9s ease-in-out infinite alternate}
 .findItem.found{background:#7ED957;animation:cheer .5s ease-in-out 3}
-.findItem.wrong{animation:wiggle .35s}
+.findItem.wrong,.memCard.wrong{animation:wiggle .35s}
 @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
-@keyframes cheer{25%{transform:translateY(-22px) scale(1.2) rotate(-8deg)}75%{transform:translateY(-22px) scale(1.2) rotate(8deg)}}
-/* Level 5 stick */
-.cheerRow{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:14px;z-index:3}
-.cheerRow img{width:118px;height:118px;border-radius:50%;border:5px solid #fff;object-fit:cover;animation:cheer 0.7s ease-in-out infinite alternate}
-.cheerRow img:nth-child(2){animation-delay:.18s}.cheerRow img:nth-child(3){animation-delay:.36s}
-.stickBtn{position:absolute;width:130px;height:130px;border-radius:50%;border:5px solid #0B2A5B;background:#FFC400;padding:16px;cursor:pointer;z-index:5;box-shadow:0 6px 0 rgba(11,42,91,.6);animation:bounce .55s ease-in-out infinite alternate;transition:left .35s,top .35s}
-.confetti{position:absolute;top:-20px;width:14px;height:22px;z-index:7;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes cheer{25%{transform:translateY(-22px) scale(1.18) rotate(-8deg)}75%{transform:translateY(-22px) scale(1.18) rotate(8deg)}}
+.cheerRow{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:12px;z-index:3}
+.cheerRow img{width:122px;height:122px;border-radius:50%;border:5px solid #fff;object-fit:cover;animation:cheer .7s ease-in-out infinite alternate}
+.cheerRow img:nth-child(2){animation-delay:.16s}.cheerRow img:nth-child(3){animation-delay:.32s}.cheerRow img:nth-child(4){animation-delay:.48s}
+.confetti{position:absolute;top:-20px;width:14px;height:22px;z-index:9;animation:fall 2.4s linear forwards;pointer-events:none}
 .celebrate{font-size:clamp(28px,7vw,42px);font-weight:900}
-@media (max-width:520px){.stage{min-height:340px}.mound img{width:96px;height:96px;margin-left:-48px}#aceRunner{width:118px;height:118px}.cheerRow img{width:92px;height:92px}}
+/* Fort */
+.fortScene{position:absolute;inset:0;background:linear-gradient(180deg,#FFE8B8,#FFD28A 65%,#C98A4B)}
+.fortFrame{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:min(430px,86%);height:250px;border:6px dashed #0B2A5B;border-radius:160px 160px 24px 24px;background:rgba(255,255,255,.35);z-index:2}
+.slot{position:absolute;width:104px;height:104px;border-radius:50%;border:4px dashed #0B2A5B;background:rgba(255,255,255,.75);padding:12px;cursor:pointer;z-index:3}
+.slot.filled{border-style:solid;background:#7ED957;animation:cheer .5s ease-in-out 2}
+.slotLabel{position:absolute;left:0;right:0;bottom:-24px;font-size:15px;font-weight:900}
+.fortTray{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:10px;z-index:6}
+.fortItem{width:96px;height:96px;border-radius:24px;border:4px solid #0B2A5B;background:#fff;padding:10px;cursor:grab;touch-action:none;box-shadow:0 5px 0 rgba(11,42,91,.5)}
+.fortItem.sel{background:#FFC400;transform:scale(1.12)}
+.fortItem.used{opacity:.25;pointer-events:none}
+/* Memory */
+.memGrid{position:absolute;inset:34px 12px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;z-index:3}
+.memCard{border:4px solid #0B2A5B;border-radius:22px;background:repeating-linear-gradient(45deg,#29C5FF 0 18px,#0077E6 18px 36px);cursor:pointer;padding:14px;min-height:104px;font:inherit}
+.memCard .face{display:none}
+.memCard.open,.memCard.matched{background:#fff}
+.memCard.open .face,.memCard.matched .face{display:block}
+.memCard.matched{background:#7ED957;animation:cheer .5s ease-in-out 2}
+.memCard .q{font-size:52px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #0B2A5B}
+.memCard.open .q,.memCard.matched .q{display:none}
+/* Snow catch */
+.flakeBtn{position:absolute;top:-70px;width:76px;height:76px;border:0;background:none;font-size:58px;color:#fff;text-shadow:0 2px 5px #0284C7;cursor:pointer;z-index:5;padding:0;animation:flakeFall linear forwards}
+@keyframes flakeFall{to{transform:translateY(500px) rotate(200deg)}}
+.flakeBtn.caught{color:#FFC400;animation:cheer .45s ease-in-out 2}
+/* Coloring */
+.colorWrap{position:absolute;inset:8px 8px 92px;z-index:3}
+.colorWrap svg{width:100%;height:100%;pointer-events:auto}
+.colorWrap [data-region]{cursor:pointer;stroke:#0B2A5B;stroke-width:5}
+.palette{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:6}
+.palette button{width:58px;height:58px;border-radius:50%;border:4px solid #0B2A5B;cursor:pointer;padding:0}
+.palette button.sel{transform:scale(1.18);box-shadow:0 0 0 4px #FFC400}
+/* Stickers */
+.stickerBook{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.sticker{border:4px dashed #0B2A5B;border-radius:20px;padding:10px 4px;background:#E8F6FF;font-weight:900;font-size:15px;min-height:104px}
+.sticker .big{font-size:46px;display:block}
+.sticker.earned{border-style:solid;background:#FFF3C4;animation:popIn .4s ease}
+.sticker.locked{opacity:.45;filter:grayscale(1)}
+@media (max-width:540px){.stage{min-height:370px}.mound img{width:104px;height:104px;margin-left:-52px}#aceRunner{width:128px;height:128px}.cheerRow img{width:84px;height:84px}.fortItem{width:78px;height:78px}.slot{width:86px;height:86px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="stars" id="stars">☆☆☆☆☆</div>
+  <div class="stars" id="stars" aria-label="stars earned"></div>
   <h1>Help Moose Find<br>the Fancy Stick!</h1>
-  <p class="level" id="levelLabel">5 animated levels!</p>
+  <p class="level" id="levelLabel">8 animated games!</p>
+  <div class="map" id="map" aria-label="game map"></div>
   <div class="progress"><div id="progressBar"></div></div>
+  <div class="toggles">
+    <button id="voiceBtn" type="button" aria-pressed="true">🗣️ Voice</button>
+    <button id="musicBtn" type="button" aria-pressed="true">🎵 Music</button>
+    <button id="soundBtn" type="button" aria-pressed="true">🔔 Sounds</button>
+  </div>
 
   <div id="start">
-    <img src="../art/moose.jpg" alt="Moose, the saddleback black-and-tan German Shepherd" width="170" height="170" style="border-radius:50%;border:5px solid #FFC400;object-fit:cover">
-    <p class="prompt">Moose is digging!<br>Ace wants to fetch!<br>Pip has acorns!</p>
-    <button class="btn green big" id="playBtn" type="button">▶ Play Level 1</button>
-    <p class="note"><strong>For grown-ups:</strong> free animated game, no ads, no chat, no purchases, no data collection. Add to Home Screen to play like an app. New stories every Wednesday at raestaleswithtails.com</p>
+    <p class="prompt">Who will help you play?</p>
+    <div class="helpers" id="helpers"></div>
+    <button class="btn green big" id="playBtn" type="button">▶ Play!</button><br>
+    <button class="btn white" id="stickersBtn" type="button">⭐ My Stickers</button>
+    <div id="startStickers" class="hidden"></div>
+    <p class="note"><strong>For grown-ups:</strong> free animated game, no ads, no chat, no purchases, no data collection. Stickers save only on this device. Add to Home Screen to play like an app. New stories every Wednesday at raestaleswithtails.com</p>
+    <button class="btn white" id="parentBtn" type="button">Grown-ups: press &amp; hold</button>
+    <p class="note hidden" id="parentHint"></p>
+    <p class="note hidden" id="parentNote">Parent controls: use Voice / Music / Sounds buttons above to mute. <button class="btn white" id="resetBtn" type="button">Reset stickers</button></p>
   </div>
 
   <div id="game" class="hidden">
@@ -96,13 +152,15 @@ h1{font-size:clamp(26px,6.5vw,42px);margin:4px 0;line-height:1.1}
     <div class="stage" id="stage"></div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
     <div id="controls"></div>
-    <button class="btn green big hidden" id="nextBtn" type="button">Next Level ➜</button>
+    <button class="btn green big hidden" id="nextBtn" type="button">Next Game ➜</button>
+    <button class="btn white hidden" id="replayBtn" type="button">↻ Play this again</button>
   </div>
 
   <div id="win" class="hidden">
     <p class="celebrate">🎉 You found the fancy stick!</p>
     <img src="../art/hero-trio-pip.jpg" alt="Rae, Ace, Moose and Pip together under the oak tree" style="width:100%;border-radius:24px;border:4px solid #0B2A5B">
-    <p class="prompt">Great helping, friend!<br>★★★★★</p>
+    <p class="prompt">Your sticker book!</p>
+    <div id="winStickers"></div>
     <button class="btn green big" id="againBtn" type="button">▶ Play again</button>
     <a class="btn white" href="../">Watch a story</a>
   </div>
@@ -115,55 +173,150 @@ var ICONS={
  duck:'<svg viewBox="0 0 100 100"><ellipse cx="46" cy="62" rx="32" ry="24" fill="#FFC400" stroke="#0B2A5B" stroke-width="5"/><circle cx="72" cy="36" r="18" fill="#FFC400" stroke="#0B2A5B" stroke-width="5"/><path d="M88 36 l14 5-14 7z" fill="#FF8A00" stroke="#0B2A5B" stroke-width="3"/><circle cx="76" cy="32" r="3.5" fill="#0B2A5B"/></svg>',
  ball:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#E0002B" stroke="#0B2A5B" stroke-width="5"/><path d="M14 38 q36 18 72 0 M14 66 q36-18 72 0" stroke="#fff" stroke-width="7" fill="none"/></svg>',
  acorn:'<svg viewBox="0 0 100 100"><path d="M28 42 a22 30 0 0 0 44 0z" fill="#D98E4A" stroke="#0B2A5B" stroke-width="5"/><path d="M22 42 a28 14 0 0 1 56 0z" fill="#7A4A21" stroke="#0B2A5B" stroke-width="5"/><path d="M50 28 q4-14 16-16" stroke="#7A4A21" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
- stick:'<svg viewBox="0 0 100 100"><path d="M12 78 L72 22 l10 10 L28 88z" fill="#B5651D" stroke="#0B2A5B" stroke-width="5"/><path d="M55 35 l18-14 M48 46 l6-18" stroke="#B5651D" stroke-width="9" stroke-linecap="round"/><path d="M62 28 l14-8-2 14z" fill="#E0002B" stroke="#0B2A5B" stroke-width="3"/></svg>'
+ stick:'<svg viewBox="0 0 100 100"><path d="M12 78 L72 22 l10 10 L28 88z" fill="#B5651D" stroke="#0B2A5B" stroke-width="5"/><path d="M55 35 l18-14 M48 46 l6-18" stroke="#B5651D" stroke-width="9" stroke-linecap="round"/><path d="M62 28 l14-8-2 14z" fill="#E0002B" stroke="#0B2A5B" stroke-width="3"/></svg>',
+ blanket:'<svg viewBox="0 0 100 100"><path d="M12 28 q19-14 38 0 t38 0 v48 q-19 14-38 0 t-38 0z" fill="#E0002B" stroke="#0B2A5B" stroke-width="5"/><path d="M12 48 q19-14 38 0 t38 0" stroke="#FFC400" stroke-width="7" fill="none"/></svg>',
+ blanketBlue:'<svg viewBox="0 0 100 100"><path d="M12 28 q19-14 38 0 t38 0 v48 q-19 14-38 0 t-38 0z" fill="#29C5FF" stroke="#0B2A5B" stroke-width="5"/><path d="M12 48 q19-14 38 0 t38 0" stroke="#fff" stroke-width="7" fill="none"/></svg>',
+ pillow:'<svg viewBox="0 0 100 100"><rect x="14" y="26" width="72" height="48" rx="20" fill="#FF8AC2" stroke="#0B2A5B" stroke-width="5"/><circle cx="50" cy="50" r="7" fill="#fff" stroke="#0B2A5B" stroke-width="3"/></svg>',
+ flashlight:'<svg viewBox="0 0 100 100"><path d="M38 42 h24 l8 42 H30z" fill="#FFC400" stroke="#0B2A5B" stroke-width="5"/><rect x="34" y="24" width="32" height="20" rx="6" fill="#0B2A5B"/><path d="M50 4 v10 M28 10 l8 8 M72 10 l-8 8" stroke="#FF8A00" stroke-width="6" stroke-linecap="round"/></svg>'
 };
-var LEVELS=["Moose Pops Up!","Ace Fetch!","Pip's Acorns!","Snowy Find!","The Fancy Stick!"];
-var level=0,stars=0,timers=[],audioCtx=null,levelDone=false;
+var HELPERS=[
+ {id:"rae",name:"Rae",img:"../art/rae.jpg",alt:"Rae with a single ponytail and green jacket",line:"Hi! I'm Rae! Let's play!"},
+ {id:"ace",name:"Ace",img:"../art/ace.jpg",alt:"Ace, the solid-white German Shepherd",line:"Woof! Ace is ready!"},
+ {id:"moose",name:"Moose",img:"../art/moose.jpg",alt:"Moose, the saddleback black-and-tan German Shepherd",line:"Moose is ready to dig!"},
+ {id:"pip",name:"Pip",img:"../art/pip.jpg",alt:"Pip, the grey squirrel",line:"Pip says, let's play!"}
+];
+var LEVELS=[
+ {name:"Moose Pops Up!",icon:"🐶",sticker:"Moose Digger"},
+ {name:"Ace Fetch!",icon:"🎾",sticker:"Ace Fetcher"},
+ {name:"Pip's Acorns!",icon:"🐿️",sticker:"Acorn Catcher"},
+ {name:"Snowy Find!",icon:"❄️",sticker:"Snow Finder"},
+ {name:"Build the Fort!",icon:"🏰",sticker:"Fort Builder"},
+ {name:"Memory Cards!",icon:"🃏",sticker:"Memory Star"},
+ {name:"Catch Snowflakes!",icon:"🌨️",sticker:"Snow Catcher"},
+ {name:"Color a Picture!",icon:"🎨",sticker:"Super Artist"}
+];
+var PRAISE=["Great job! 🎉","You did it! ⭐","Wonderful! 🌈","Hooray! 🎈","Super helping! 💛"];
+var level=0,stars=0,timers=[],audioCtx=null,levelDone=false,started=false;
+var helper=HELPERS[0],voiceOn=true,musicOn=true,soundOn=true,musicTimer=null,musicStep=0;
+var stickers=[];
 function $(id){return document.getElementById(id)}
 function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t}
 function every(fn,ms){var t=setInterval(fn,ms);timers.push(t);return t}
 function clearTimers(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
-function tone(f,d,delay,type){try{
- audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+stickers=load("raeStickers",[]);
+var savedHelper=load("raeHelper","rae");
+HELPERS.forEach(function(h){if(h.id===savedHelper)helper=h});
+/* ---- Sound design ---- */
+function ensureAudio(){try{
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.resume)audioCtx.resume();
+}catch(e){}return audioCtx}
+function tone(f,d,delay,type,vol){if(!soundOn&&type!=="music")return;try{
+ ensureAudio();if(!audioCtx)return;
  var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+(delay||0);
- o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.type=(type==="music"?"sine":(type||"sine"));o.frequency.value=f;
+ g.gain.setValueAtTime(vol||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d);
 }catch(e){}}
-function tapSound(){tone(440+Math.random()*220,.12,0,"triangle")}
-function chime(){tone(659,.25,0);tone(784,.25,.12);tone(1047,.4,.24)}
-function boop(){tone(300,.18,0)}
-function fanfare(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.35,i*.15)})}
-document.addEventListener("pointerdown",function(){tapSound()});
+function tapSound(){tone(440+Math.random()*220,.1,0,"triangle",.06)}
+function chime(){tone(659,.25,0);tone(784,.25,.11);tone(1047,.4,.22)}
+function boop(){tone(300,.16,0,"sine",.07)}
+function popSound(){tone(520,.09,0,"square",.05);tone(780,.12,.06,"square",.05)}
+function fanfare(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.35,i*.14)})}
+var MELODY=[523,587,659,784,659,587,523,440,523,659,784,880,784,659,587,523];
+function startMusic(){stopMusic();if(!musicOn)return;
+ musicTimer=setInterval(function(){if(musicOn)tone(MELODY[musicStep%MELODY.length],.42,0,"music",.035);musicStep++},460)}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+document.addEventListener("pointerdown",function(){ensureAudio();tapSound()});
+/* ---- Spoken instructions ---- */
+function speak(text){
+ if(!voiceOn)return;
+ try{
+  if(!("speechSynthesis" in window))return;
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text.replace(/[^\w\s!?,.'-]/g,""));
+  u.rate=.92;u.pitch=1.25;u.volume=1;
+  var vs=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
+  for(var i=0;i<vs.length;i++){if(/en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|google us english/i.test(vs[i].name)){u.voice=vs[i];break}}
+  window.speechSynthesis.speak(u);
+ }catch(e){}
+}
+function sayPrompt(text){$("prompt").textContent=text;speak(text)}
+function sayFeedback(text,speakIt){$("feedback").textContent=text;if(speakIt)speak(text)}
+/* ---- DOM helpers ---- */
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function bg(src,alt){var i=el("img","bg");i.src=src;i.alt=alt;$("stage").appendChild(i);return i}
+function helperBadge(){var i=el("img","helperBadge");i.src=helper.img;i.alt=helper.name+" is helping";$("stage").appendChild(i)}
 function countBadge(txt){var c=el("div","count",txt);c.id="count";$("stage").appendChild(c);return c}
 function setCount(txt){var c=$("count");if(c)c.textContent=txt}
 function show(id){["start","game","win"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
-function setStars(){$("stars").textContent="★★★★★".slice(0,stars)+"☆☆☆☆☆".slice(0,5-stars);
- $("progressBar").style.width=(stars/5*100)+"%"}
-function startGame(){clearTimers();level=0;stars=0;setStars();show("game");loadLevel()}
+function renderMap(){
+ var m=$("map");m.innerHTML="";
+ LEVELS.forEach(function(l,i){
+  var b=el("button","",stickers.indexOf(i)>=0?"⭐":l.icon);b.type="button";
+  b.setAttribute("aria-label","Game "+(i+1)+": "+l.name);
+  if(stickers.indexOf(i)>=0)b.classList.add("done");
+  if(started&&i===level)b.classList.add("now");
+  b.disabled=!(stickers.indexOf(i)>=0||i===0||stickers.indexOf(i-1)>=0);
+  b.addEventListener("click",function(){started=true;level=i;show("game");loadLevel()});
+  m.appendChild(b);
+ });
+}
+function setStars(){
+ var s="";for(var i=0;i<8;i++)s+=i<stickers.length?"★":"☆";
+ $("stars").textContent=s;
+ $("progressBar").style.width=(stickers.length/8*100)+"%";
+ renderMap();
+}
+function stickerBookHTML(){
+ var wrap=el("div","stickerBook");
+ LEVELS.forEach(function(l,i){
+  var earned=stickers.indexOf(i)>=0;
+  var d=el("div","sticker "+(earned?"earned":"locked"),
+   '<span class="big">'+(earned?l.icon:"❔")+'</span>'+(earned?l.sticker:"Game "+(i+1)));
+  wrap.appendChild(d);
+ });
+ return wrap;
+}
+function renderStickers(){
+ var a=$("startStickers");a.innerHTML="";a.appendChild(stickerBookHTML());
+ var w=$("winStickers");w.innerHTML="";w.appendChild(stickerBookHTML());
+}
+function startGame(){clearTimers();started=true;level=0;show("game");ensureAudio();startMusic();
+ speak(helper.line);loadLevel()}
 function loadLevel(){
  clearTimers();levelDone=false;
  $("stage").innerHTML="";$("controls").innerHTML="";$("feedback").textContent="";
- $("nextBtn").classList.add("hidden");
- $("levelLabel").textContent="Level "+(level+1)+" of 5 • "+LEVELS[level];
- [level1,level2,level3,level4,level5][level]();
+ $("nextBtn").classList.add("hidden");$("replayBtn").classList.add("hidden");
+ $("levelLabel").textContent="Game "+(level+1)+" of 8 • "+LEVELS[level].icon+" "+LEVELS[level].name;
+ setStars();
+ [level1,level2,level3,level4,level5,level6,level7,level8][level]();
+ helperBadge();
  if(window.scrollTo)window.scrollTo(0,0);
 }
 function completeLevel(msg){
- if(levelDone)return;levelDone=true;stars++;setStars();fanfare();confetti();
- $("feedback").textContent=msg;
- $("nextBtn").textContent=level<4?"Next Level "+(level+2)+" ➜":"🏆 Finish!";
- $("nextBtn").classList.remove("hidden");
+ if(levelDone)return;levelDone=true;
+ if(stickers.indexOf(level)<0){stickers.push(level);save("raeStickers",stickers)}
+ setStars();fanfare();confetti();
+ sayFeedback(msg+" You earned the "+LEVELS[level].sticker+" sticker! ⭐",true);
+ $("nextBtn").textContent=level<7?"Next Game "+(level+2)+" ➜":"🏆 Sticker Book!";
+ $("nextBtn").classList.remove("hidden");$("replayBtn").classList.remove("hidden");
 }
 function confetti(){
- var colors=["#E0002B","#FFC400","#7ED957","#29C5FF","#FF8A00"];
- for(var i=0;i<28;i++){var c=el("div","confetti");c.style.left=(Math.random()*96)+"%";
+ var colors=["#E0002B","#FFC400","#7ED957","#29C5FF","#FF8A00","#FF8AC2"];
+ for(var i=0;i<36;i++){var c=el("div","confetti");c.style.left=(Math.random()*96)+"%";
   c.style.background=colors[i%colors.length];c.style.animationDelay=(Math.random()*.5)+"s";$("stage").appendChild(c)}
 }
-/* LEVEL 1: Moose digs / pops up */
+function snowfall(n){for(var i=0;i<n;i++){var s=el("div","snowflake","❄");
+ s.style.left=(Math.random()*96)+"%";s.style.animationDuration=(2.4+Math.random()*2.4)+"s";
+ s.style.animationDelay=(-Math.random()*3)+"s";$("stage").appendChild(s)}}
+/* GAME 1: Moose digs / pops up */
 function level1(){
- $("prompt").textContent="🐶 Tap Moose when he pops up! (5 times)";
+ sayPrompt("🐶 Tap Moose when he pops up! Five times!");
  bg("../art/hero-trio-pip.jpg","Rae, Ace, Moose and Pip under the oak tree");
  countBadge("⭐ 0 / 5");
  var wrap=el("div","mounds");$("stage").appendChild(wrap);
@@ -174,12 +327,12 @@ function level1(){
   b.appendChild(img);b.appendChild(el("div","dirt"));
   b.addEventListener("click",function(){
    if(levelDone)return;
-   if(i===active){hits++;chime();setCount("⭐ "+hits+" / 5");
-    $("feedback").textContent=["Got him! 🎉","Moose giggles! 🐶","Great tapping! ⭐"][hits%3];
-    if(hits>=5){b.classList.add("up");completeLevel("⭐ Moose popped up 5 times! Tap Next!")}
+   if(i===active){hits++;popSound();chime();setCount("⭐ "+hits+" / 5");
+    sayFeedback(pick(PRAISE)+" Moose giggles! 🐶");
+    if(hits>=5){b.classList.add("up");completeLevel("⭐ Moose popped up five times!")}
     else pop();
    }else{boop();b.classList.remove("puff");void b.offsetWidth;b.classList.add("puff");
-    $("feedback").textContent="Just dirt! Watch for Moose! 👀"}
+    sayFeedback("Just dirt! Watch for Moose! 👀",true)}
   });
   wrap.appendChild(b);mounds.push(b);
  })(i);
@@ -187,11 +340,12 @@ function level1(){
   var n;do{n=Math.floor(Math.random()*3)}while(n===active);active=n;
   mounds.forEach(function(m,i){m.classList.toggle("up",i===active)});
  }
- pop();every(function(){if(!levelDone)pop()},2400);
+ pop();
+ every(function(){if(!levelDone)pop()},Math.max(1500,2600-hits*220));
 }
-/* LEVEL 2: Ace runs / fetch */
+/* GAME 2: Ace runs / fetch */
 function level2(){
- $("prompt").textContent="🎾 Tap THROW! Ace will fetch! (3 times)";
+ sayPrompt("🎾 Tap THROW! Ace will fetch the ball! Three times!");
  bg("../art/hero-trio-pip.jpg","Rae, Ace, Moose and Pip under the oak tree");
  countBadge("🎾 0 / 3");
  var ace=el("img","actor");ace.id="aceRunner";ace.src="../art/ace.jpg";
@@ -202,35 +356,36 @@ function level2(){
  $("controls").appendChild(btn);
  btn.addEventListener("click",function(){
   if(busy||levelDone)return;busy=true;btn.classList.add("hidden");
-  $("feedback").textContent="Ace runs! Go, Ace, go! 🐾";tone(784,.2,0);tone(988,.2,.15);
-  ball.style.left="78%";ball.style.bottom="150px";
-  later(function(){ball.style.bottom="56px"},480);
-  ace.classList.add("running");ace.style.left="66%";
-  later(function(){ /* got it, run back */
-   $("feedback").textContent="Ace got the ball! 🎉";chime();
-   ball.style.left="16%";ace.style.left="4%";
-  },1250);
+  var far=62+Math.random()*14;
+  sayFeedback("Ace runs! Go, Ace, go! 🐾");tone(784,.2,0);tone(988,.2,.15);
+  ball.style.left=(far+12)+"%";ball.style.bottom="170px";
+  later(function(){ball.style.bottom="54px"},460);
+  ace.classList.add("running");ace.style.left=far+"%";
+  later(function(){
+   sayFeedback("Ace got the ball! 🎉");chime();
+   ball.style.left="15%";ace.style.left="3%";
+  },1200);
   later(function(){
    ace.classList.remove("running");throws++;busy=false;setCount("🎾 "+throws+" / 3");
-   if(throws>=3)completeLevel("⭐ Ace fetched 3 times! Tap Next!");
-   else{$("feedback").textContent="Good boy, Ace! Throw again!";btn.classList.remove("hidden")}
-  },2500);
+   if(throws>=3)completeLevel("⭐ Ace fetched three times! Good boy, Ace!");
+   else{sayFeedback(pick(PRAISE)+" Throw again!",true);btn.classList.remove("hidden")}
+  },2400);
  });
 }
-/* LEVEL 3: Pip drops acorns, catch in basket */
+/* GAME 3: Pip drops acorns, catch in basket */
 function level3(){
- $("prompt").textContent="🐿️ Move the basket! Catch 5 acorns!";
+ sayPrompt("🐿️ Move the basket! Catch five acorns!");
  bg("../art/pip-oak.jpg","Pip the grey squirrel on an oak branch");
  countBadge("🌰 0 / 5");
  var pip=el("img","actor");pip.id="pipTop";pip.src="../art/pip.jpg";
  pip.alt="Pip the grey squirrel";$("stage").appendChild(pip);
  var basket=el("div","","🧺");basket.id="basket";$("stage").appendChild(basket);
- var lanes=[20,50,80],lane=1,caught=0,falling=null;
+ var lanes=[20,50,80],lane=1,caught=0;
  function place(){basket.style.left=lanes[lane]+"%"}
  place();
  var row=el("div","laneBtns");$("controls").appendChild(row);
- var left=el("button","btn white","◀");left.type="button";left.setAttribute("aria-label","move basket left");
- var right=el("button","btn white","▶");right.type="button";right.setAttribute("aria-label","move basket right");
+ var left=el("button","btn white","◀");left.type="button";left.id="laneLeft";left.setAttribute("aria-label","move basket left");
+ var right=el("button","btn white","▶");right.type="button";right.id="laneRight";right.setAttribute("aria-label","move basket right");
  left.addEventListener("click",function(){if(lane>0)lane--;place();boop()});
  right.addEventListener("click",function(){if(lane<2)lane++;place();boop()});
  row.appendChild(left);row.appendChild(right);
@@ -242,77 +397,323 @@ function level3(){
  function drop(){
   if(levelDone)return;
   var aLane=Math.floor(Math.random()*3);
-  var a=el("div","acorn",ICONS.acorn);a.style.left="calc("+lanes[aLane]+"% - 29px)";
-  $("stage").appendChild(a);falling=a;
-  later(function(){a.style.top="300px"},30);
+  var a=el("div","acorn",ICONS.acorn);a.style.left="calc("+lanes[aLane]+"% - 31px)";
+  a.setAttribute("data-lane",aLane);
+  $("stage").appendChild(a);
+  later(function(){a.style.top="310px"},30);
   later(function(){
    if(a.parentNode)a.parentNode.removeChild(a);
    if(levelDone)return;
    if(aLane===lane){caught++;chime();setCount("🌰 "+caught+" / 5");
-    $("feedback").textContent=["Caught it! 🌰","Pip cheers! 🐿️","Great catching! ⭐"][caught%3];
-    if(caught>=5){completeLevel("⭐ 5 acorns caught! Tap Next!");return}
-   }else{boop();$("feedback").textContent="Oops, it bounced away! Next one! 👀"}
-   later(drop,450);
-  },2200);
+    sayFeedback(pick(PRAISE)+" Pip cheers! 🐿️");
+    if(caught>=5){completeLevel("⭐ Five acorns caught!");return}
+   }else{boop();sayFeedback("Oops, it bounced away! Next one! 👀",true)}
+   later(drop,420);
+  },2150);
  }
- later(drop,600);
+ later(drop,550);
 }
-/* LEVEL 4: falling snow find */
+/* GAME 4: falling snow find (random order + spots) */
 function level4(){
  bg("../art/watch-snow.jpg","Rae in the snow with Ace and Moose");
- for(var i=0;i<26;i++){var s=el("div","snowflake","❄");
-  s.style.left=(Math.random()*96)+"%";s.style.animationDuration=(2.4+Math.random()*2.4)+"s";
-  s.style.animationDelay=(-Math.random()*3)+"s";$("stage").appendChild(s)}
- var items=[{id:"mitten",name:"the red mitten",x:12,y:18},
-            {id:"boot",name:"the duck boot",x:72,y:14},
-            {id:"duck",name:"the yellow duck",x:42,y:58}];
- var idx=0;countBadge("❄ 0 / 3");
- function prompt(){$("prompt").textContent="❄️ Can you find "+items[idx].name+"?"}
+ snowfall(26);
+ var all=[{id:"mitten",name:"the red mitten"},{id:"boot",name:"the duck boot"},
+          {id:"duck",name:"the yellow duck"},{id:"stick",name:"the fancy stick"}];
+ var spots=shuffle([{x:6,y:12},{x:72,y:10},{x:40,y:52},{x:8,y:56}]);
+ var items=shuffle(all).map(function(it,i){it.x=spots[i].x;it.y=spots[i].y;return it});
+ var order=shuffle(items.map(function(_,i){return i}));
+ var step=0;countBadge("❄ 0 / 4");
+ function prompt(){sayPrompt("❄️ Can you find "+items[order[step]].name+"?")}
  prompt();
  items.forEach(function(it,i){
   var b=el("button","findItem",ICONS[it.id]);b.type="button";
-  b.style.left=it.x+"%";b.style.top=it.y+"%";b.style.animationDelay=(i*.25)+"s";
-  b.setAttribute("aria-label",it.name);
+  b.style.left=it.x+"%";b.style.top=it.y+"%";b.style.animationDelay=(i*.22)+"s";
+  b.setAttribute("aria-label",it.name);b.setAttribute("data-item",it.id);
   b.addEventListener("click",function(){
-   if(levelDone||i<idx)return;
-   if(i===idx){b.classList.add("found");chime();idx++;setCount("❄ "+idx+" / 3");
-    if(idx>=3)completeLevel("⭐ Snowy treasures found! Tap Next!");
-    else{$("feedback").textContent="You found it! 🎉";prompt()}
+   if(levelDone||b.classList.contains("found"))return;
+   if(i===order[step]){b.classList.add("found");chime();step++;setCount("❄ "+step+" / 4");
+    if(step>=4)completeLevel("⭐ Snowy treasures found!");
+    else{sayFeedback(pick(PRAISE));prompt()}
    }else{boop();b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
-    $("feedback").textContent="Good try! Look for "+items[idx].name+"."}
+    sayFeedback("Good try! Look for "+items[order[step]].name+".",true)}
   });
   $("stage").appendChild(b);
  });
 }
-/* LEVEL 5: fancy stick finale */
+/* GAME 5: drag / tap-to-place fort building */
 function level5(){
- $("prompt").textContent="🪵 Tap the FANCY STICK! (3 times)";
- bg("../art/compilation-favorite-moments.jpg","Rae holding the fancy stick with Moose and Ace");
- countBadge("🪵 0 / 3");
- var row=el("div","cheerRow");
- [["../art/rae.jpg","Rae"],["../art/moose.jpg","Moose"],["../art/ace.jpg","Ace"]].forEach(function(p){
-  var i=el("img");i.src=p[0];i.alt=p[1];row.appendChild(i)});
- $("stage").appendChild(row);
- var spots=[{x:8,y:8},{x:70,y:6},{x:40,y:34},{x:12,y:40},{x:74,y:38}],spot=0,hits=0;
- var stick=el("button","stickBtn",ICONS.stick);stick.type="button";stick.id="stickBtn";
- stick.setAttribute("aria-label","the fancy stick");$("stage").appendChild(stick);
- function place(){stick.style.left=spots[spot].x+"%";stick.style.top=spots[spot].y+"%"}
- place();
- stick.addEventListener("click",function(){
-  if(levelDone)return;hits++;chime();setCount("🪵 "+hits+" / 3");
-  $("feedback").textContent=["That's the fancy stick! 🎉","Moose is cheering! 🐶","One more! ⭐"][Math.min(hits-1,2)];
-  if(hits>=3)completeLevel("🏆 YOU FOUND THE FANCY STICK!");
-  else{var n;do{n=Math.floor(Math.random()*spots.length)}while(n===spot);spot=n;place()}
+ sayPrompt("🏰 Build the blanket fort! Drag each thing, or tap it, then tap its spot!");
+ var scene=el("div","fortScene");$("stage").appendChild(scene);
+ var frame=el("div","fortFrame");$("stage").appendChild(frame);
+ countBadge("🏰 0 / 4");
+ var pieces=[
+  {id:"blanket",name:"red blanket",x:8,y:70},
+  {id:"blanketBlue",name:"blue blanket",x:72,y:70},
+  {id:"pillow",name:"pillow",x:20,y:150},
+  {id:"flashlight",name:"flashlight",x:64,y:150}
+ ];
+ var placed=0,selected=null;
+ var slots={},items={};
+ pieces.forEach(function(p){
+  var s=el("button","slot","");s.type="button";
+  s.style.left=p.x+"%";s.style.top=p.y+"px";
+  s.setAttribute("aria-label",p.name+" spot");s.setAttribute("data-slot",p.id);
+  s.appendChild(el("span","slotLabel",p.name));
+  s.addEventListener("click",function(){tryPlace(p.id,s)});
+  $("stage").appendChild(s);slots[p.id]=s;
+ });
+ var tray=el("div","fortTray");$("stage").appendChild(tray);
+ shuffle(pieces).forEach(function(p){
+  var b=el("button","fortItem",ICONS[p.id]);b.type="button";
+  b.setAttribute("aria-label",p.name);b.setAttribute("data-piece",p.id);
+  b.addEventListener("click",function(){
+   if(levelDone||b.classList.contains("used"))return;
+   selected=p.id;
+   Object.keys(items).forEach(function(k){items[k].classList.toggle("sel",k===p.id)});
+   sayFeedback("Now tap the "+p.name+" spot! 👆");boop();
+  });
+  /* touch / mouse drag with tap fallback */
+  var dragging=false;
+  b.addEventListener("pointerdown",function(e){dragging=true;b.setPointerCapture&&e.pointerId!=null&&b.setPointerCapture(e.pointerId)});
+  b.addEventListener("pointermove",function(e){
+   if(!dragging)return;
+   b.style.transform="translate("+(e.movementX||0)+"px,"+(e.movementY||0)+"px) scale(1.1)";
+  });
+  b.addEventListener("pointerup",function(e){
+   dragging=false;b.style.transform="";
+   var s=slots[p.id];
+   if(s.getBoundingClientRect&&e.clientX!=null){
+    var r=s.getBoundingClientRect();
+    if(e.clientX>=r.left-30&&e.clientX<=r.right+30&&e.clientY>=r.top-30&&e.clientY<=r.bottom+30){
+     selected=p.id;tryPlace(p.id,s);
+    }
+   }
+  });
+  tray.appendChild(b);items[p.id]=b;
+ });
+ function tryPlace(id,slot){
+  if(levelDone||slot.classList.contains("filled"))return;
+  if(selected!==id){
+   boop();
+   sayFeedback(selected?"That spot is for the "+pieces.filter(function(p){return p.id===id})[0].name+"!":"Tap a thing first, then tap its spot! 👆",true);
+   return;
+  }
+  slot.classList.add("filled");slot.innerHTML=ICONS[id];
+  items[id].classList.add("used");items[id].classList.remove("sel");
+  selected=null;placed++;chime();setCount("🏰 "+placed+" / 4");
+  if(placed>=4){
+   var row=el("div","cheerRow");
+   [["../art/rae.jpg","Rae"],["../art/moose.jpg","Moose"],["../art/ace.jpg","Ace"]].forEach(function(p){
+    var i=el("img");i.src=p[0];i.alt=p[1];row.appendChild(i)});
+   $("stage").appendChild(row);
+   completeLevel("⭐ The fort is built! Cozy!");
+  }else sayFeedback(pick(PRAISE)+" "+(4-placed)+" to go!");
+ }
+}
+/* GAME 6: memory cards */
+function level6(){
+ sayPrompt("🃏 Memory cards! Tap two cards. Find the matching pairs!");
+ bg("../art/listen-cozy.jpg","Rae cozy indoors with Ace and Moose");
+ countBadge("🃏 0 / 3");
+ var kinds=shuffle(["mitten","duck","stick"]);
+ var deck=shuffle(kinds.concat(kinds));
+ var grid=el("div","memGrid");$("stage").appendChild(grid);
+ var open=[],matched=0,busy=false;
+ deck.forEach(function(kind,i){
+  var b=el("button","memCard",'<span class="q">?</span><span class="face">'+ICONS[kind]+'</span>');
+  b.type="button";b.setAttribute("aria-label","memory card "+(i+1));b.setAttribute("data-kind",kind);
+  b.addEventListener("click",function(){
+   if(busy||levelDone||b.classList.contains("open")||b.classList.contains("matched"))return;
+   b.classList.add("open");popSound();open.push(b);
+   if(open.length<2)return;
+   busy=true;
+   var a=open[0],c=open[1];open=[];
+   if(a.getAttribute("data-kind")===c.getAttribute("data-kind")){
+    later(function(){
+     a.classList.add("matched");c.classList.add("matched");
+     matched++;chime();setCount("🃏 "+matched+" / 3");busy=false;
+     if(matched>=3)completeLevel("⭐ All pairs matched! Memory star!");
+     else sayFeedback(pick(PRAISE)+" A match!");
+    },420);
+   }else{
+    later(function(){
+     a.classList.add("wrong");c.classList.add("wrong");boop();
+     sayFeedback("Not a match. Try again! 👀",true);
+     later(function(){
+      a.classList.remove("open","wrong");c.classList.remove("open","wrong");busy=false;
+     },650);
+    },520);
+   }
+  });
+  grid.appendChild(b);
  });
 }
+/* GAME 7: catch falling snowflakes by tapping */
+function level7(){
+ sayPrompt("🌨️ Tap the falling snowflakes! Catch eight!");
+ bg("../art/watch-snow.jpg","Rae in the snow with Ace and Moose");
+ countBadge("❄ 0 / 8");
+ var caught=0;
+ function spawn(){
+  if(levelDone)return;
+  var f=el("button","flakeBtn","❄");f.type="button";
+  f.setAttribute("aria-label","snowflake");
+  f.style.left=(2+Math.random()*86)+"%";
+  f.style.animationDuration=(3.2+Math.random()*1.6)+"s";
+  var done=false;
+  f.addEventListener("click",function(){
+   if(done||levelDone)return;done=true;
+   f.classList.add("caught");f.textContent="⭐";caught++;
+   popSound();setCount("❄ "+caught+" / 8");
+   sayFeedback(pick(PRAISE));
+   later(function(){if(f.parentNode)f.parentNode.removeChild(f)},420);
+   if(caught>=8)completeLevel("⭐ Eight snowflakes caught!");
+   else spawn();
+  });
+  $("stage").appendChild(f);
+  later(function(){if(!done&&f.parentNode)f.parentNode.removeChild(f)},5200);
+ }
+ spawn();spawn();spawn();
+ every(spawn,1400);
+}
+/* GAME 8: color a picture (SVG regions) */
+function level8(){
+ sayPrompt("🎨 Color the picture! Pick a color, then tap part of the picture!");
+ countBadge("🎨 Color!");
+ var wrap=el("div","colorWrap");
+ wrap.innerHTML=
+ '<svg viewBox="0 0 600 380" role="img" aria-label="Coloring picture of Rae, Ace, Moose and their house">'+
+ '<rect data-region="sky" x="0" y="0" width="600" height="380" fill="#BDEBFF"/>'+
+ '<circle data-region="sun" cx="520" cy="62" r="42" fill="#FFC400"/>'+
+ '<rect data-region="grass" x="0" y="292" width="600" height="88" fill="#7ED957"/>'+
+ '<rect data-region="house" x="70" y="150" width="190" height="150" fill="#FFF3C4"/>'+
+ '<path data-region="roof" d="M50 155 L165 70 L280 155 Z" fill="#E0002B"/>'+
+ '<rect data-region="door" x="140" y="215" width="52" height="85" fill="#B5651D"/>'+
+ '<circle data-region="tree" cx="470" cy="150" r="72" fill="#2FA84F"/>'+
+ '<rect data-region="trunk" x="452" y="205" width="36" height="95" fill="#7A4A21"/>'+
+ /* Rae: single ponytail, green jacket, red duck boots (canon defaults) */
+ '<path data-region="ponytail" d="M338 118 q34 10 26 62 q-20 8-30-16 q-6-30 4-46z" fill="#8A5A2B"/>'+
+ '<circle data-region="raeFace" cx="322" cy="128" r="34" fill="#FFD9B3"/>'+
+ '<path data-region="jacket" d="M292 162 h60 l12 78 h-84z" fill="#2FA84F"/>'+
+ '<rect data-region="bootL" x="292" y="252" width="26" height="46" rx="8" fill="#E0002B"/>'+
+ '<rect data-region="bootR" x="330" y="252" width="26" height="46" rx="8" fill="#E0002B"/>'+
+ /* Ace solid white, Moose saddleback (canon defaults) */
+ '<ellipse data-region="ace" cx="430" cy="282" rx="46" ry="30" fill="#FFFFFF"/>'+
+ '<circle data-region="aceHead" cx="478" cy="256" r="24" fill="#FFFFFF"/>'+
+ '<ellipse data-region="moose" cx="150" cy="330" rx="52" ry="28" fill="#3A2A1A"/>'+
+ '<circle data-region="mooseHead" cx="204" cy="306" r="25" fill="#C98A4B"/>'+
+ '</svg>';
+ $("stage").appendChild(wrap);
+ var defaults={},regions=[];
+ var nodes=wrap.querySelectorAll?wrap.querySelectorAll("[data-region]"):[];
+ for(var i=0;i<nodes.length;i++){regions.push(nodes[i]);defaults[nodes[i].getAttribute("data-region")]=nodes[i].getAttribute("fill")}
+ var colors=["#E0002B","#FF8A00","#FFC400","#7ED957","#29C5FF","#B388FF","#FF8AC2","#FFFFFF"];
+ var chosen=colors[0],colored={};
+ var pal=el("div","palette");$("stage").appendChild(pal);
+ colors.forEach(function(c,i){
+  var b=el("button","");b.type="button";b.style.background=c;
+  b.setAttribute("aria-label","color "+c);b.setAttribute("data-color",c);
+  if(i===0)b.classList.add("sel");
+  b.addEventListener("click",function(){
+   chosen=c;boop();
+   var btns=pal.children;for(var j=0;j<btns.length;j++)btns[j].classList.toggle("sel",btns[j]===b);
+  });
+  pal.appendChild(b);
+ });
+ regions.forEach(function(r){
+  r.addEventListener("click",function(){
+   if(levelDone)return;
+   r.setAttribute("fill",chosen);popSound();
+   colored[r.getAttribute("data-region")]=true;
+   var n=Object.keys(colored).length;
+   setCount("🎨 "+n+" colored");
+   sayFeedback(pick(PRAISE));
+  });
+ });
+ var canonBtn=el("button","btn white","↺ Rae's real colors");canonBtn.type="button";canonBtn.id="canonBtn";
+ canonBtn.addEventListener("click",function(){
+  regions.forEach(function(r){r.setAttribute("fill",defaults[r.getAttribute("data-region")])});
+  chime();sayFeedback("Green jacket, red duck boots! That's Rae! 💚",true);
+ });
+ $("controls").appendChild(canonBtn);
+ var doneBtn=el("button","btn green big","⭐ I'm done!");doneBtn.type="button";doneBtn.id="colorDoneBtn";
+ doneBtn.addEventListener("click",function(){
+  if(Object.keys(colored).length<1){sayFeedback("Tap a color, then tap the picture first! 🎨",true);boop();return}
+  completeLevel("⭐ Beautiful picture, artist!");
+ });
+ $("controls").appendChild(doneBtn);
+}
+/* ---- Onboarding: helper select ---- */
+function renderHelpers(){
+ var wrap=$("helpers");wrap.innerHTML="";
+ HELPERS.forEach(function(h){
+  var b=el("button",h.id===helper.id?"sel":"");b.type="button";
+  b.setAttribute("aria-label","Play with "+h.name);b.setAttribute("data-helper",h.id);
+  var img=el("img");img.src=h.img;img.alt=h.alt;
+  b.appendChild(img);b.appendChild(el("span","",h.name));
+  b.addEventListener("click",function(){
+   helper=h;save("raeHelper",h.id);renderHelpers();chime();speak(h.line);
+  });
+  wrap.appendChild(b);
+ });
+}
+renderHelpers();setStars();renderStickers();
+/* ---- Toggles ---- */
+function wireToggle(id,get,set){
+ $(id).addEventListener("click",function(){
+  set(!get());
+  $(id).classList.toggle("off",!get());
+  $(id).setAttribute("aria-pressed",get()?"true":"false");
+  if(get())chime();
+ });
+}
+wireToggle("voiceBtn",function(){return voiceOn},function(v){
+ voiceOn=v;if(!v){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
+ else speak("Voice on!");
+});
+wireToggle("musicBtn",function(){return musicOn},function(v){
+ musicOn=v;if(v){ensureAudio();startMusic()}else stopMusic();
+});
+wireToggle("soundBtn",function(){return soundOn},function(v){soundOn=v});
+/* ---- Parent gate: press and hold ---- */
+var parentTimer=null;
+$("parentBtn").addEventListener("pointerdown",function(){
+ parentTimer=setTimeout(function(){$("parentNote").classList.remove("hidden");chime()},1400);
+});
+["pointerup","pointerleave"].forEach(function(ev){
+ $("parentBtn").addEventListener(ev,function(){if(parentTimer)clearTimeout(parentTimer)});
+});
+$("parentBtn").addEventListener("click",function(){
+ if($("parentNote").classList.contains("hidden")){
+  $("parentHint").textContent="Grown-ups: press and hold the button to open parent controls.";
+  $("parentHint").classList.remove("hidden");
+ }
+});
+$("resetBtn").addEventListener("click",function(){
+ stickers=[];save("raeStickers",stickers);setStars();renderStickers();
+ sayFeedback("Stickers reset.");
+});
+/* ---- Navigation ---- */
+$("stickersBtn").addEventListener("click",function(){
+ renderStickers();$("startStickers").classList.toggle("hidden");chime();
+ speak("You have "+stickers.length+" stickers!");
+});
 $("nextBtn").addEventListener("click",function(){
  level++;
- if(level<5)loadLevel();
- else{clearTimers();show("win");fanfare();$("levelLabel").textContent="You win! 🏆"}
+ if(level<8)loadLevel();
+ else{
+  clearTimers();show("win");renderStickers();fanfare();
+  $("levelLabel").textContent="You win! 🏆 "+stickers.length+" of 8 stickers!";
+  speak("Hooray! You found the fancy stick! Great helping, friend!");
+ }
 });
+$("replayBtn").addEventListener("click",function(){loadLevel()});
 $("playBtn").addEventListener("click",function(){chime();startGame()});
 $("againBtn").addEventListener("click",startGame);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+/* Test hook (harmless in production) */
+window.__raeGame={start:startGame,loadLevel:loadLevel,
+ state:function(){return{level:level,stickers:stickers.slice(),helper:helper.id,levelDone:levelDone}}};
 </script>
 </body>
 </html>
