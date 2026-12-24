@@ -91,6 +91,17 @@
   section.follow{box-shadow:10px 10px 0 var(--orange)}
   section.latest{box-shadow:10px 10px 0 var(--yellow)}
   section.grownups{box-shadow:10px 10px 0 var(--green)}
+  section.game{box-shadow:10px 10px 0 var(--red)}
+  .game h2 .dot{background:var(--red)}
+  a.btn.play-big{font-size:clamp(26px,6vw,34px);padding:24px 26px;justify-content:center;text-align:center}
+  .game-friends{display:flex;justify-content:center;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+  .game-friends img{width:72px;height:72px;border-radius:50%;object-fit:contain;border:4px solid var(--ink);background:#fff}
+  .game-feats{margin:14px 0;padding-left:26px;font-weight:700;font-size:19px}
+  .install{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .install div{background:#FFF8DC;border:4px solid var(--ink);border-radius:22px;padding:16px 18px}
+  .install h3{margin:0 0 6px;font-size:22px}
+  .install p{margin:0;font-size:17px;font-weight:700}
+  @media (max-width:560px){.install{grid-template-columns:1fr}.game-friends img{width:56px;height:56px}}
   .latest h2 .dot{background:var(--yellow)} .grownups h2 .dot{background:var(--green)}
   img.bigthumb{width:100%;height:auto;display:block;border:4px solid var(--ink);border-radius:26px;margin:0 0 18px}
   .ep-title{font-size:28px;font-weight:900;line-height:1.2;margin:0 0 8px}
@@ -174,6 +185,7 @@
     <p class="tagline">Join Rae, Ace &amp; Moose for gentle animated stories for kids — kindness, courage, friendship, and helping out.</p>
     <span class="badge">New stories every Wednesday!</span>
     <a class="btn b-yellow" href="https://youtu.be/Ff58KpM9rlQ"><img class="thumb" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">New here? Start here — Meet Rae, Ace &amp; Moose!</a>
+    <a class="btn b-green play-big" href="game/"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">▶ Play the FREE game!</a>
     <img class="hero" fetchpriority="high" decoding="async" src="art/watch-snow.jpg" width="840" height="472" alt="Rae in her green jacket and red duck boots kneeling in the snow with Ace, the white German Shepherd, and Moose, the saddleback German Shepherd, guarding a red mitten">
   </header>
 
@@ -262,6 +274,39 @@
         });
       });
     </script>
+  </section>
+
+  <section class="game" id="game" aria-labelledby="game-h">
+    <h2 id="game-h"><img class="face" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Play the FREE game!</h2>
+    <p class="ep-title">Help Moose Find the Fancy Stick!</p>
+    <div class="game-friends" aria-hidden="true">
+      <img src="art/rae.jpg" width="320" height="320" alt="" loading="lazy">
+      <img src="art/ace.jpg" width="320" height="320" alt="" loading="lazy">
+      <img src="art/moose.jpg" width="320" height="320" alt="" loading="lazy">
+      <img src="art/pip.jpg" width="320" height="320" alt="" loading="lazy">
+      <img src="art/seth.jpg" width="320" height="320" alt="" loading="lazy">
+      <img src="art/josh.jpg" width="320" height="320" alt="" loading="lazy">
+      <img src="art/teether.jpg" width="320" height="320" alt="" loading="lazy">
+    </div>
+    <p class="note">10 gentle mini-games with Rae, Ace, Moose, Pip, Seth, Josh &amp; Teether — fetch with Ace, catch Pip's acorns, build the blanket fort, color a picture, make a wish, and earn all 10 stickers!</p>
+    <ul class="game-feats">
+      <li>Free to play — no ads, no chat, no purchases, no account</li>
+      <li>The characters talk in their real story voices</li>
+      <li>Big, easy tap targets made for little fingers</li>
+      <li>Finish all 10 games for the big celebration and a printable Super Helper Certificate</li>
+    </ul>
+    <a class="btn b-green play-big" href="game/">▶ Play now — it's free!</a>
+    <p class="note">Grown-ups: put it on your phone or tablet like an app — no app store needed:</p>
+    <div class="install">
+      <div>
+        <h3>Android</h3>
+        <p>Open the game in Chrome, tap the ⋮ menu, then “Add to Home screen” (or “Install app”).</p>
+      </div>
+      <div>
+        <h3>iPhone &amp; iPad</h3>
+        <p>Open the game in Safari, tap the Share button, then “Add to Home Screen.”</p>
+      </div>
+    </div>
   </section>
 
   <section class="grownups" id="grownups" aria-labelledby="grownups-h">
