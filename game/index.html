@@ -143,17 +143,22 @@ svg{pointer-events:none}
 .sticker.earned{border-style:solid;background:#FFF3C4;animation:popIn .4s ease}
 .sticker.locked{opacity:.45;filter:grayscale(1)}
 @media (max-height:900px){h1{font-size:23px}.stars{font-size:19px;min-height:24px}.level{font-size:16px;margin:2px 0}.map button{width:38px;height:38px;font-size:17px}.progress{height:13px;margin:4px 0}.toggles button{min-height:42px;padding:6px 11px;font-size:15px}.prompt{font-size:21px;padding:7px;margin:6px 0}.feedback{font-size:19px;min-height:28px;margin:5px 0}.btn{padding:11px 22px;min-height:54px;font-size:20px}.btn.big{font-size:24px;padding:13px 28px}.card{padding:10px}}
-@media (max-width:540px){.feedDog{height:158px;bottom:82px}.feedDog img{height:108px}.treatBtn{width:76px;height:64px}.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:82px;height:82px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:82px;height:82px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
 
-/* Feed + Wish + Finale */
-.feedDog{position:absolute;bottom:86px;width:38%;max-width:240px;height:190px;border:4px solid #0B2A5B;border-radius:28px;background:rgba(255,255,255,.75);cursor:pointer;z-index:3;padding:6px;font:inherit;font-weight:900;font-size:20px}
-.feedDog img{width:100%;height:138px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
-.feedDog.happy img{animation:cheer .5s ease-in-out 3}
-.feedDog.wrong{animation:wiggle .35s}
-.treatTray{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:12px;z-index:6}
-.treatBtn{width:92px;height:72px;border-radius:24px;border:4px solid #0B2A5B;background:#fff;font-size:42px;cursor:pointer;box-shadow:0 5px 0 rgba(11,42,91,.5)}
-.treatBtn.sel{background:#FFC400;transform:scale(1.14)}
-.treatBtn.used{opacity:.25;pointer-events:none}
+/* Pip acorn flip + Wish + Finale */
+.flipWrap{position:absolute;inset:8px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;z-index:3}
+.flipPip{text-align:center;font-weight:900;font-size:19px;color:#0B2A5B}
+.flipPip img{width:112px;height:150px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3));animation:cheer .8s ease-in-out infinite alternate}
+.flipGrid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:14px;height:100%;padding:8px}
+.flipCard{position:relative;border:0;background:none;cursor:pointer;padding:0;perspective:600px;min-height:104px}
+.flipInner{position:absolute;inset:0;transition:transform .55s ease;transform-style:preserve-3d}
+.flipCard.flipped .flipInner{transform:rotateY(180deg)}
+.flipFace{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:4px solid #0B2A5B;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 0 rgba(11,42,91,.45)}
+.flipFront{background:linear-gradient(160deg,#7ED957,#2E9E4F);font-size:64px}
+.flipBack{background:#FFF3C4;transform:rotateY(180deg);font-size:58px}
+.flipBack svg{width:76px;height:76px}
+.flipCard.found .flipBack{background:#FFE066;animation:cheer .45s ease-in-out 2}
+@media (max-width:540px){.flipWrap{grid-template-columns:82px 1fr;gap:6px}.flipPip img{width:78px;height:112px}.flipPip{font-size:15px}.flipGrid{gap:9px;padding:4px}.flipFront{font-size:46px}.flipBack{font-size:42px}.flipBack svg{width:58px;height:58px}}
 .jarWrap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:190px;height:230px;z-index:3}
 .jarWrap svg{width:100%;height:100%}
 .wishStar{position:absolute;width:78px;height:78px;border:0;background:none;font-size:58px;cursor:pointer;z-index:5;padding:0;animation:bounce .8s ease-in-out infinite alternate;filter:drop-shadow(0 3px 4px rgba(11,42,91,.5))}
@@ -219,7 +224,7 @@ svg{pointer-events:none}
       <strong>🏆 Super Helper Certificate 🏆</strong><br>
       This award goes to a super helper who played all 10 games with Rae, Ace, Moose &amp; Pip!<br>
       ⭐ Moose Digger • Ace Fetcher • Acorn Catcher • Snow Finder • Fort Builder<br>
-      Memory Star • Snow Catcher • Super Artist • Treat Helper • Wish Maker ⭐<br>
+      Memory Star • Snow Catcher • Super Artist • Acorn Finder • Wish Maker ⭐<br>
       <em>Grown-ups: print this page to keep the certificate!</em>
     </div>
     <button class="btn white" id="printBtn" type="button">🖨️ Print certificate</button><br>
@@ -256,7 +261,7 @@ var LEVELS=[
  {name:"Memory Cards!",icon:"🃏",sticker:"Memory Star"},
  {name:"Catch Snowflakes!",icon:"🌨️",sticker:"Snow Catcher"},
  {name:"Color a Picture!",icon:"🎨",sticker:"Super Artist"},
- {name:"Feed Ace & Moose!",icon:"🦴",sticker:"Treat Helper"},
+ {name:"Help Pip Find the Acorn!",icon:"🌰",sticker:"Acorn Finder"},
  {name:"Make a Wish!",icon:"🫙",sticker:"Wish Maker"}
 ];
 var PRAISE=["Great job! 🎉","You did it! ⭐","Wonderful! 🌈","Hooray! 🎈","Super helping! 💛"];
@@ -754,56 +759,41 @@ function level8(){
  $("controls").appendChild(doneBtn);
 }
 
-/* GAME 9: feed the right dog */
+/* GAME 9: help Pip find acorns — flip the leaves */
 function level9(){
- sayPrompt("🦴 Yummy treats! Tap a treat, then tap the dog who wants it!");
- bg("cozy");
- countBadge("🦴 0 / 4");
- var dogs=[
-  {id:"ace",name:"Ace",img:"char-ace.png",alt:"Ace, the solid-white German Shepherd",x:"5%"},
-  {id:"moose",name:"Moose",img:"char-moose.png",alt:"Moose, the saddleback black-and-tan German Shepherd",x:"57%"}
- ];
- var treats=shuffle([
-  {dog:"ace",icon:"🦴",name:"bone for Ace"},
-  {dog:"moose",icon:"🍎",name:"apple for Moose"},
-  {dog:"ace",icon:"🥕",name:"carrot for Ace"},
-  {dog:"moose",icon:"🦴",name:"bone for Moose"}
- ]);
- var fed=0,selected=null,dogBtns={},treatBtns=[];
- dogs.forEach(function(d){
-  var b=el("button","feedDog");b.type="button";b.style.left=d.x;
-  b.setAttribute("aria-label","Feed "+d.name);b.setAttribute("data-dog",d.id);
-  var img=el("img");img.src=d.img;img.alt=d.alt;b.appendChild(img);
-  b.appendChild(el("div","",d.name+" is hungry!"));
+ sayPrompt("🌰 Help Pip find the acorns! Tap a leaf to flip it over. Find three acorns!");
+ bg("yard");
+ countBadge("🌰 0 / 3");
+ var wrap=el("div","flipWrap");$("stage").appendChild(wrap);
+ var pip=el("div","flipPip");
+ var pimg=el("img");pimg.src="char-pip.png";pimg.alt="Pip, the grey squirrel with a white belly and bushy tail";
+ pip.appendChild(pimg);pip.appendChild(el("div","","Pip needs<br>3 acorns!"));
+ wrap.appendChild(pip);
+ var grid=el("div","flipGrid");wrap.appendChild(grid);
+ var covers=["🍃","🍂","🪨","🍃","🪨","🍂"];
+ var hides=shuffle([true,true,true,false,false,false]);
+ var decoys=shuffle(["🍄","🌸","🐞"]);
+ var found=0,decoyI=0;
+ hides.forEach(function(hasAcorn,i){
+  var b=el("button","flipCard");b.type="button";
+  b.setAttribute("aria-label","flip leaf "+(i+1));
+  b.setAttribute("data-acorn",hasAcorn?"yes":"no");
+  var inner=el("div","flipInner");
+  inner.appendChild(el("div","flipFace flipFront",covers[i]));
+  inner.appendChild(el("div","flipFace flipBack",hasAcorn?ICONS.acorn:decoys[decoyI++]));
+  b.appendChild(inner);grid.appendChild(b);
   b.addEventListener("click",function(){
-   if(levelDone)return;
-   if(selected==null){boop();sayFeedback("Tap a yummy treat first! 👆",true);return}
-   var t=treats[selected];
-   if(t.dog===d.id){
-    treatBtns[selected].classList.add("used");treatBtns[selected].classList.remove("sel");
-    selected=null;fed++;chime();setCount("🦴 "+fed+" / 4");
-    b.classList.remove("happy");void b.offsetWidth;b.classList.add("happy");
-    if(fed>=4)completeLevel("⭐ Ace and Moose are full and happy! Yum yum!");
-    else sayFeedback(pick(PRAISE)+" "+d.name+" says thank you! 🐶");
+   if(levelDone||b.classList.contains("flipped"))return;
+   b.classList.add("flipped");popSound();
+   if(hasAcorn){
+    b.classList.add("found");found++;chime();setCount("🌰 "+found+" / 3");
+    if(found>=3)later(function(){completeLevel("⭐ Pip found three acorns! Thank you, helper! 🐿️")},650);
+    else sayFeedback(pick(PRAISE)+" An acorn for Pip! "+(3-found)+" to go!",true);
    }else{
-    boop();b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
-    var other=d.id==="ace"?"Moose":"Ace";
-    sayFeedback("That treat is for "+other+"! Try "+other+"! 👀",true);
+    boop();
+    sayFeedback("No acorn there! Flip another leaf! 👀",true);
    }
   });
-  $("stage").appendChild(b);dogBtns[d.id]=b;
- });
- var tray=el("div","treatTray");$("stage").appendChild(tray);
- treats.forEach(function(t,i){
-  var b=el("button","treatBtn",t.icon);b.type="button";
-  b.setAttribute("aria-label",t.name);b.setAttribute("data-treat",t.dog);
-  b.addEventListener("click",function(){
-   if(levelDone||b.classList.contains("used"))return;
-   selected=i;
-   treatBtns.forEach(function(x,j){x.classList.toggle("sel",j===i)});
-   boop();sayFeedback("Now tap "+(t.dog==="ace"?"Ace":"Moose")+"! 👆");
-  });
-  tray.appendChild(b);treatBtns.push(b);
  });
 }
 /* GAME 10: wish jar — tap stars into the jar */
@@ -829,17 +819,25 @@ function level10(){
    if(levelDone||b.classList.contains("fly"))return;
    b.classList.add("fly");
    b.style.left="44%";b.style.top="58%";
-   chime();wished++;setCount("⭐ "+wished+" / 5");
+   chime();wished++;var n=wished;setCount("⭐ "+wished+" / 5");
    later(function(){
     if(b.parentNode)b.parentNode.removeChild(b);
     var slips=jar.querySelector("#jarSlips");
     if(slips){
+     var pos=[{x:50,y:166,r:-10},{x:71,y:158,r:-5},{x:92,y:152,r:0},{x:113,y:158,r:5},{x:134,y:166,r:10}][n-1];
+     var g=document.createElementNS("http://www.w3.org/2000/svg","g");
+     g.setAttribute("transform","rotate("+pos.r+" "+(pos.x+8)+" 212)");
      var slip=document.createElementNS("http://www.w3.org/2000/svg","rect");
-     slip.setAttribute("x",62+(wished-1)*16);slip.setAttribute("y",168-wished*7);
-     slip.setAttribute("width","15");slip.setAttribute("height","42");slip.setAttribute("rx","6");
+     slip.setAttribute("x",pos.x);slip.setAttribute("y",pos.y);
+     slip.setAttribute("width","17");slip.setAttribute("height",212-pos.y);slip.setAttribute("rx","6");
      slip.setAttribute("fill","#FFFFFF");slip.setAttribute("stroke","#0B2A5B");slip.setAttribute("stroke-width","3");
-     slip.setAttribute("transform","rotate("+(-14+wished*6)+" 100 190)");
-     slips.appendChild(slip);
+     g.appendChild(slip);
+     var fold=document.createElementNS("http://www.w3.org/2000/svg","line");
+     fold.setAttribute("x1",pos.x+2);fold.setAttribute("x2",pos.x+15);
+     fold.setAttribute("y1",pos.y+14);fold.setAttribute("y2",pos.y+14);
+     fold.setAttribute("stroke","#9CC7E8");fold.setAttribute("stroke-width","3");
+     g.appendChild(fold);
+     slips.appendChild(g);
     }
     for(var k=0;k<5;k++){
      var spk=el("div","sparkle","✨");
