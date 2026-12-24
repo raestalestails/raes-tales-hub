@@ -73,7 +73,17 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 /* Fetch thrower: the picked helper stands at the left edge (Rae stands in
    when Ace is the helper, so Ace never appears twice), clear of Ace and the
    ball. Standing still with a gentle sway, not the running-helper icon. */
-#fetchThrower{position:absolute;left:4px;bottom:10px;width:92px;height:138px;z-index:5;pointer-events:none}
+#fetchThrower{position:absolute;left:4px;bottom:8px;width:108px;height:224px;z-index:5;pointer-events:none}
+/* Realistic fetch scale (James, Dec 24): kids stand taller than Ace
+   (176x152), Moose is the bigger dog, Teether is a small dog and Pip a
+   tiny squirrel. Sizes are per thrower so nobody reads as a giant or a
+   toy next to Ace. */
+#fetchThrower[data-thrower="rae"]{width:108px;height:224px}
+#fetchThrower[data-thrower="seth"]{width:144px;height:224px}
+#fetchThrower[data-thrower="josh"]{width:100px;height:216px}
+#fetchThrower[data-thrower="moose"]{width:198px;height:190px}
+#fetchThrower[data-thrower="teether"]{width:116px;height:74px}
+#fetchThrower[data-thrower="pip"]{width:80px;height:72px}
 #fetchThrower img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transform-origin:50% 100%;animation:throwerIdle 1.6s ease-in-out infinite alternate;will-change:transform}
 @keyframes throwerIdle{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) translateY(-3px)}}
 #fetchThrower.throwing img{animation:throwMotion .7s ease-in-out}
@@ -81,20 +91,20 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 #fetchThrower.picking img{animation:pickupDip .55s ease-in-out}
 @keyframes pickupDip{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(10px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
 #fetchThrower.cheering img{animation:cheer .5s ease-in-out 2}
-#aceWrap{position:absolute;left:clamp(66px,13%,98px);bottom:18px;width:190px;height:164px;z-index:3;transition:left 1s ease-in-out}
+#aceWrap{position:absolute;left:104px;bottom:16px;width:176px;height:152px;z-index:3;transition:left 1s ease-in-out}
 #aceWrap>img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));will-change:transform}
 #aceWrap.flip{transform:scaleX(-1)}
 #aceWrap.running>img{animation:runbob .2s ease-in-out infinite alternate}
 #aceWrap.grab>img{animation:grabDip .4s ease-in-out}
 @keyframes grabDip{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(12px) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
 @keyframes runbob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-18px) rotate(3deg)}}
-#fetchBall{position:absolute;left:76px;bottom:90px;width:36.1px;height:36.1px;z-index:6;transition:left .85s ease-in-out,bottom .45s ease-in-out,opacity .15s}/* exact mouth-ball size: 19% of 190px Ace wrap = 36.1px, ball never changes size */
+#fetchBall{position:absolute;left:76px;bottom:90px;width:36.1px;height:36.1px;z-index:6;transition:left .85s ease-in-out,bottom .45s ease-in-out,opacity .15s}/* ball never changes size: thrown = held = mouth */
 #fetchBall.dropped{animation:dropBounce .55s ease-out}
 @keyframes dropBounce{0%{transform:translateY(-30px)}55%{transform:translateY(0)}75%{transform:translateY(-12px)}100%{transform:translateY(0)}}
 /* Ball held in Ace's mouth: centered on his muzzle (90% across, 43% down the
    cutout; visually checked on the art). Lives inside #aceWrap, so it flips
    and runs back with him. */
-#mouthBall{position:absolute;left:80.5%;top:32%;width:36.1px;height:36.1px;z-index:4;opacity:0;transform:scale(1);transition:opacity .15s;pointer-events:none}/* fixed px, not %, so it matches the thrown ball even when Ace shrinks on phones */
+#mouthBall{position:absolute;left:calc(90% - 18.05px);top:calc(43% - 18.05px);width:36.1px;height:36.1px;z-index:4;opacity:0;transform:scale(1);transition:opacity .15s;pointer-events:none}/* centered on the muzzle at any Ace size; fixed px so it matches the thrown ball */
 #mouthBall.held{opacity:1;transform:scale(1)}
 #mouthBall svg{width:100%;height:100%}
 svg{pointer-events:none}
@@ -154,7 +164,7 @@ svg{pointer-events:none}
 .sticker.earned{border-style:solid;background:#FFF3C4;animation:popIn .4s ease}
 .sticker.locked{opacity:.45;filter:grayscale(1)}
 @media (max-height:900px){h1{font-size:23px}.stars{font-size:19px;min-height:24px}.level{font-size:16px;margin:2px 0}.map button{width:38px;height:38px;font-size:17px}.progress{height:13px;margin:4px 0}.toggles button{min-height:42px;padding:6px 11px;font-size:15px}.prompt{font-size:21px;padding:7px;margin:6px 0}.feedback{font-size:19px;min-height:28px;margin:5px 0}.btn{padding:11px 22px;min-height:54px;font-size:20px}.btn.big{font-size:24px;padding:13px 28px}.card{padding:10px}}
-@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:8px;width:64px;height:98px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:70px;height:70px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:6px}#fetchThrower[data-thrower="rae"]{width:86px;height:178px}#fetchThrower[data-thrower="seth"]{width:114px;height:178px}#fetchThrower[data-thrower="josh"]{width:80px;height:172px}#fetchThrower[data-thrower="moose"]{width:150px;height:144px}#fetchThrower[data-thrower="teether"]{width:92px;height:59px}#fetchThrower[data-thrower="pip"]{width:62px;height:56px}#aceWrap{width:140px;height:121px;bottom:14px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:70px;height:70px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
 
 /* Pip acorn flip + Wish + Finale */
 .flipWrap{position:absolute;inset:8px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;z-index:3}
@@ -612,19 +622,28 @@ function level2(){
  /* Geometry in px from the real stage, so the ball leaves the thrower's
     hand/paw, lands at Ace's mouth, and drops at the thrower's feet on
     phones and desktop alike. Fallbacks keep the DOM test harness honest. */
+ /* Realistic scale table, mirroring the CSS: [desktopW,desktopH,
+    mobileW,mobileH, holdCenterX, holdCenterYFromBottom]. Kids taller
+    than Ace, Moose the bigger dog, Teether small, Pip tiny. */
+ var SCALE={rae:[108,224,86,178,.82,.44],seth:[144,224,114,178,.86,.38],
+  josh:[100,216,80,172,.84,.40],moose:[198,190,150,144,.74,.17],
+  teether:[116,74,92,59,.22,.24],pip:[80,72,62,56,.88,.26]};
  function geom(){
-  var stage=$("stage"),W=stage.clientWidth||760;
-  var aceW=ace.offsetWidth||(W<=540?150:190);
-  var tW=throwerEl.offsetWidth||(W<=540?64:92);
-  var tH=throwerEl.offsetHeight||(W<=540?98:138);
-  var tLeft=throwerEl.offsetLeft||(W<=540?2:4);
-  var kid=thrower.id==="rae"||thrower.id==="seth"||thrower.id==="josh";
-  var holdRatio=kid?.42:(thrower.id==="moose"?.16:(thrower.id==="teether"?.18:.12));
-  var holdX=(thrower.id==="pip"||thrower.id==="teether")?.68:(thrower.id==="moose"?.62:.60);
-  return{W:W,aceW:aceW,
-   aceHome:Math.max(66,Math.min(98,W*.13)),
-   heldLeft:tLeft+tW*holdX,heldBottom:10+tH*holdRatio,
-   feetLeft:tLeft+tW*.82,feetBottom:14};
+  var stage=$("stage"),W=stage.clientWidth||760,mobile=W<=540;
+  var s=SCALE[thrower.id]||SCALE.rae;
+  var aceW=ace.offsetWidth||(mobile?140:176);
+  var tW=throwerEl.offsetWidth||(mobile?s[2]:s[0]);
+  var tH=throwerEl.offsetHeight||(mobile?s[3]:s[1]);
+  var tLeft=throwerEl.offsetLeft||(mobile?2:4);
+  var tBottom=mobile?6:8;
+  /* Ace stands clear of the thrower (his tail just past their edge),
+     never cut off at the right of a narrow stage. */
+  var aceHome=Math.max(58,Math.min(W-aceW-2,tLeft+tW*.92));
+  return{W:W,aceW:aceW,aceHome:aceHome,
+   /* Ball center on the hand/paw, minus half the 36.1px ball. */
+   heldLeft:tLeft+tW*s[4]-18.05,heldBottom:tBottom+tH*s[5]-18.05,
+   feetLeft:tLeft+tW*.88,feetBottom:12,
+   mouthBottom:(mobile?14:16)+(mobile?121:152)*.57-18.05};
  }
  function placeBall(left,bottom,transition){
   ball.style.transition=transition||"";
@@ -638,7 +657,7 @@ function level2(){
   if(busy||levelDone)return;busy=true;btn.classList.add("hidden");
   ball.classList.remove("dropped");throwerEl.classList.remove("cheering");
   var g=geom();
-  var far=Math.min(g.W-g.aceW-8,Math.max(g.aceHome+90,g.W*(.52+Math.random()*.08)));
+  var far=Math.max(g.aceHome,Math.min(g.W-g.aceW-2,Math.max(g.aceHome+90,g.W*(.52+Math.random()*.08))));
   var landLeft=far+g.aceW*.78;
   /* After a drop the thrower picks the ball up before throwing again. */
   var windupAt=0;
@@ -679,7 +698,7 @@ function level2(){
   later(function(){
    ace.classList.remove("running","flip");
    mouthBall.classList.remove("held");
-   placeBall(g.aceHome+2,72,"none");void ball.offsetWidth;
+   placeBall(g.aceHome+g.aceW*.10-18.05,g.mouthBottom,"none");void ball.offsetWidth;
    ball.style.opacity="1";ball.classList.add("dropped");
    later(function(){
     placeBall(g.feetLeft,g.feetBottom,"left .55s ease-out,bottom .55s ease-out,opacity .15s");
