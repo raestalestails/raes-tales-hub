@@ -70,20 +70,31 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 .mound.puff .dirt{animation:wiggle .35s}
 @keyframes dig{from{rotate:-4deg}to{rotate:4deg}}
 @keyframes wiggle{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-#aceWrap{position:absolute;left:2%;bottom:18px;width:190px;height:164px;z-index:3;transition:left 1.1s ease-in-out}
+/* Fetch thrower: the picked helper stands at the left edge (Rae stands in
+   when Ace is the helper, so Ace never appears twice), clear of Ace and the
+   ball. Standing still with a gentle sway, not the running-helper icon. */
+#fetchThrower{position:absolute;left:4px;bottom:10px;width:92px;height:138px;z-index:5;pointer-events:none}
+#fetchThrower img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transform-origin:50% 100%;animation:throwerIdle 1.6s ease-in-out infinite alternate;will-change:transform}
+@keyframes throwerIdle{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) translateY(-3px)}}
+#fetchThrower.throwing img{animation:throwMotion .7s ease-in-out}
+@keyframes throwMotion{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-5px,5px) rotate(-7deg)}62%{transform:translate(11px,-9px) rotate(8deg)}100%{transform:translate(0,0) rotate(0)}}
+#fetchThrower.picking img{animation:pickupDip .55s ease-in-out}
+@keyframes pickupDip{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(10px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+#fetchThrower.cheering img{animation:cheer .5s ease-in-out 2}
+#aceWrap{position:absolute;left:clamp(66px,13%,98px);bottom:18px;width:190px;height:164px;z-index:3;transition:left 1s ease-in-out}
 #aceWrap>img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));will-change:transform}
 #aceWrap.flip{transform:scaleX(-1)}
 #aceWrap.running>img{animation:runbob .2s ease-in-out infinite alternate}
 #aceWrap.grab>img{animation:grabDip .4s ease-in-out}
 @keyframes grabDip{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(12px) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
 @keyframes runbob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-18px) rotate(3deg)}}
-#fetchBall{position:absolute;left:15%;bottom:54px;width:36.1px;height:36.1px;z-index:4;transition:left .95s ease-in-out,bottom .45s ease-in-out,opacity .15s}/* exact mouth-ball size: 19% of 190px Ace wrap = 36.1px, ball never changes size */
+#fetchBall{position:absolute;left:76px;bottom:90px;width:36.1px;height:36.1px;z-index:6;transition:left .85s ease-in-out,bottom .45s ease-in-out,opacity .15s}/* exact mouth-ball size: 19% of 190px Ace wrap = 36.1px, ball never changes size */
 #fetchBall.dropped{animation:dropBounce .55s ease-out}
 @keyframes dropBounce{0%{transform:translateY(-30px)}55%{transform:translateY(0)}75%{transform:translateY(-12px)}100%{transform:translateY(0)}}
 /* Ball held in Ace's mouth: centered on his muzzle (90% across, 43% down the
    cutout; visually checked on the art). Lives inside #aceWrap, so it flips
    and runs back with him. */
-#mouthBall{position:absolute;left:80.5%;top:32%;width:19%;aspect-ratio:1/1;z-index:4;opacity:0;transform:scale(1);transition:opacity .15s;pointer-events:none}
+#mouthBall{position:absolute;left:80.5%;top:32%;width:36.1px;height:36.1px;z-index:4;opacity:0;transform:scale(1);transition:opacity .15s;pointer-events:none}/* fixed px, not %, so it matches the thrown ball even when Ace shrinks on phones */
 #mouthBall.held{opacity:1;transform:scale(1)}
 #mouthBall svg{width:100%;height:100%}
 svg{pointer-events:none}
@@ -143,7 +154,7 @@ svg{pointer-events:none}
 .sticker.earned{border-style:solid;background:#FFF3C4;animation:popIn .4s ease}
 .sticker.locked{opacity:.45;filter:grayscale(1)}
 @media (max-height:900px){h1{font-size:23px}.stars{font-size:19px;min-height:24px}.level{font-size:16px;margin:2px 0}.map button{width:38px;height:38px;font-size:17px}.progress{height:13px;margin:4px 0}.toggles button{min-height:42px;padding:6px 11px;font-size:15px}.prompt{font-size:21px;padding:7px;margin:6px 0}.feedback{font-size:19px;min-height:28px;margin:5px 0}.btn{padding:11px 22px;min-height:54px;font-size:20px}.btn.big{font-size:24px;padding:13px 28px}.card{padding:10px}}
-@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:82px;height:82px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:8px;width:64px;height:98px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:82px;height:82px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
 
 /* Pip acorn flip + Wish + Finale */
 .flipWrap{position:absolute;inset:8px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;z-index:3}
@@ -381,8 +392,8 @@ function loadLevel(){
  setStars();
  [level1,level2,level3,level4,level5,level6,level7,level8,level9,level10][level]();
  /* Little running helper only where it never duplicates the star character
-    (Games 1-3) and never covers the play pieces (fort tray, memory grid,
-    coloring palette in Games 5, 6, 8). Snowy Find + Snowflakes keep it. */
+    or covers the play pieces. Fetch (Game 2) has its own standing thrower;
+    Snowy Find + Snowflakes keep the runner. */
  if(level===3||level===6)helperBadge();
  if(window.scrollTo)window.scrollTo(0,0);
 }
@@ -433,13 +444,22 @@ function level1(){
  pop();
  every(function(){if(!levelDone)pop()},Math.max(1500,2600-hits*220));
 }
-/* GAME 2: Ace runs / fetch */
+/* GAME 2: helper throws, Ace fetches */
 function level2(){
- sayPrompt("🎾 Tap THROW! Ace will fetch the ball! Three times!");
+ /* The picked helper is the thrower. If the helper IS Ace, Rae throws
+    instead so Ace never appears twice in the scene. */
+ var thrower=helper.id==="ace"?HELPERS[0]:helper;
+ sayPrompt("🎾 Tap THROW! "+thrower.name+" will throw the ball and Ace will fetch it! Three times!");
  bg("yard");
  countBadge("🎾 0 / 3");
+ /* Thrower stands still at the left edge, clear of Ace and the ball. */
+ var throwerEl=el("div");throwerEl.id="fetchThrower";
+ throwerEl.setAttribute("data-thrower",thrower.id);
+ var tImg=el("img");tImg.src=thrower.img;
+ tImg.alt=thrower.name+" throwing the ball for Ace";throwerEl.appendChild(tImg);
+ $("stage").appendChild(throwerEl);
  /* Ace + the ball he carries live in one wrap, so the ball stays in his
-    mouth while he flips around and runs back. No helper icon in this game. */
+    mouth while he flips around and runs back to the thrower. */
  var ace=el("div");ace.id="aceWrap";
  var aceImg=el("img");aceImg.src="char-ace.png";
  aceImg.alt="Ace, the solid-white German Shepherd";ace.appendChild(aceImg);
@@ -447,41 +467,88 @@ function level2(){
  mouthBall.setAttribute("aria-hidden","true");ace.appendChild(mouthBall);
  $("stage").appendChild(ace);
  var ball=el("div","",ICONS.ball);ball.id="fetchBall";$("stage").appendChild(ball);
- var throws=0,busy=false;
+ var throws=0,busy=false,ballHeld=true;
+ /* Geometry in px from the real stage, so the ball leaves the thrower's
+    hand/paw, lands at Ace's mouth, and drops at the thrower's feet on
+    phones and desktop alike. Fallbacks keep the DOM test harness honest. */
+ function geom(){
+  var stage=$("stage"),W=stage.clientWidth||760;
+  var aceW=ace.offsetWidth||(W<=540?150:190);
+  var tW=throwerEl.offsetWidth||(W<=540?64:92);
+  var tH=throwerEl.offsetHeight||(W<=540?98:138);
+  var tLeft=throwerEl.offsetLeft||(W<=540?2:4);
+  var holdRatio=thrower.id==="rae"?.42:(thrower.id==="moose"?.16:.12);
+  var holdX=thrower.id==="pip"?.68:(thrower.id==="moose"?.62:.60);
+  return{W:W,aceW:aceW,
+   aceHome:Math.max(66,Math.min(98,W*.13)),
+   heldLeft:tLeft+tW*holdX,heldBottom:10+tH*holdRatio,
+   feetLeft:tLeft+tW*.82,feetBottom:14};
+ }
+ function placeBall(left,bottom,transition){
+  ball.style.transition=transition||"";
+  ball.style.left=left+"px";ball.style.bottom=bottom+"px";
+ }
+ var g0=geom();ace.style.left=g0.aceHome+"px";
+ placeBall(g0.heldLeft,g0.heldBottom,"none");void ball.offsetWidth;ball.style.transition="";
  var btn=el("button","btn green big","🎾 THROW!");btn.type="button";btn.id="throwBtn";
  $("controls").appendChild(btn);
  btn.addEventListener("click",function(){
   if(busy||levelDone)return;busy=true;btn.classList.add("hidden");
-  ball.classList.remove("dropped");
-  var far=54+Math.random()*10;
-  sayFeedback("Ace runs! Go, Ace, go! 🐾");tone(784,.2,0);tone(988,.2,.15);
-  ball.style.left=(far+14)+"%";ball.style.bottom="170px";
-  later(function(){ball.style.bottom="54px"},460);
-  ace.classList.add("running");ace.style.left=far+"%";
-  /* Grab: ground ball vanishes, ball pops into Ace's mouth with a head dip */
+  ball.classList.remove("dropped");throwerEl.classList.remove("cheering");
+  var g=geom();
+  var far=Math.min(g.W-g.aceW-8,Math.max(g.aceHome+90,g.W*(.52+Math.random()*.08)));
+  var landLeft=far+g.aceW*.78;
+  /* After a drop the thrower picks the ball up before throwing again. */
+  var windupAt=0;
+  if(!ballHeld){
+   windupAt=380;
+   throwerEl.classList.add("picking");
+   placeBall(g.heldLeft,g.heldBottom,"left .38s ease-in-out,bottom .38s ease-in-out,opacity .15s");
+   sayFeedback(thrower.name+" picks up the ball! 🎾");
+   later(function(){throwerEl.classList.remove("picking")},560);
+  }
+  var releaseAt=windupAt+300;
+  /* Wind up, then the ball leaves the thrower's hand/paw. */
+  later(function(){
+   throwerEl.classList.add("throwing");
+   sayFeedback(thrower.name+" throws the ball! Go, Ace, go! 🐾");
+   tone(784,.2,0);tone(988,.2,.15);
+  },windupAt);
+  later(function(){
+   throwerEl.classList.remove("throwing");ballHeld=false;
+   placeBall(landLeft,170,"");
+   later(function(){ball.style.bottom="22px"},380);
+  },releaseAt);
+  /* Ace chases it. */
+  later(function(){ace.classList.add("running");ace.style.left=far+"px"},releaseAt+100);
+  /* Grab: ground ball vanishes, same-size ball is in Ace's mouth. */
   later(function(){
    ace.classList.remove("running");ace.classList.add("grab");
    ball.style.opacity="0";mouthBall.classList.add("held");
    sayFeedback("Ace grabbed the ball in his mouth! 🎾");chime();
-  },1250);
-  /* Turn around and carry it back, ball held the whole way */
+  },releaseAt+1250);
+  /* Turn around and carry it back to the thrower, held the whole way. */
   later(function(){
    ace.classList.remove("grab");ace.classList.add("flip","running");
-   ace.style.left="2%";
-   sayFeedback("Ace brings it back! 🐾");
-  },1750);
-  /* Drop it at the start with a bounce */
+   ace.style.left=g.aceHome+"px";
+   sayFeedback("Ace brings it back to "+thrower.name+"! 🐾");
+  },releaseAt+1700);
+  /* Drop it: ball falls from Ace's mouth and rolls to the thrower's feet. */
   later(function(){
    ace.classList.remove("running","flip");
    mouthBall.classList.remove("held");
-   ball.style.transition="none";ball.style.left="15%";ball.style.bottom="54px";
-   void ball.offsetWidth;
-   ball.style.transition="";ball.style.opacity="1";ball.classList.add("dropped");
-   popSound();
+   placeBall(g.aceHome+2,72,"none");void ball.offsetWidth;
+   ball.style.opacity="1";ball.classList.add("dropped");
+   later(function(){
+    placeBall(g.feetLeft,g.feetBottom,"left .55s ease-out,bottom .55s ease-out,opacity .15s");
+   },30);
+   throwerEl.classList.add("cheering");popSound();
+  },releaseAt+2800);
+  later(function(){
    throws++;busy=false;setCount("🎾 "+throws+" / 3");
-   if(throws>=3)completeLevel("⭐ Ace fetched three times! Good boy, Ace!");
-   else{sayFeedback(pick(PRAISE)+" Ace dropped the ball! Throw again!",true);btn.classList.remove("hidden")}
-  },2950);
+   if(throws>=3)completeLevel("⭐ Ace fetched three times for "+thrower.name+"! Good boy, Ace!");
+   else{sayFeedback(pick(PRAISE)+" Ace dropped the ball at "+thrower.name+"'s feet! Throw again!",true);btn.classList.remove("hidden")}
+  },releaseAt+3400);
  });
 }
 /* GAME 3: Pip drops acorns, catch in basket */
