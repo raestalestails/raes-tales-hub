@@ -77,13 +77,13 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 #aceWrap.grab>img{animation:grabDip .4s ease-in-out}
 @keyframes grabDip{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(12px) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
 @keyframes runbob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-18px) rotate(3deg)}}
-#fetchBall{position:absolute;left:15%;bottom:54px;width:62px;height:62px;z-index:4;transition:left .95s ease-in-out,bottom .45s ease-in-out,opacity .15s}
+#fetchBall{position:absolute;left:15%;bottom:54px;width:36.1px;height:36.1px;z-index:4;transition:left .95s ease-in-out,bottom .45s ease-in-out,opacity .15s}/* exact mouth-ball size: 19% of 190px Ace wrap = 36.1px, ball never changes size */
 #fetchBall.dropped{animation:dropBounce .55s ease-out}
 @keyframes dropBounce{0%{transform:translateY(-30px)}55%{transform:translateY(0)}75%{transform:translateY(-12px)}100%{transform:translateY(0)}}
 /* Ball held in Ace's mouth: centered on his muzzle (90% across, 43% down the
    cutout; visually checked on the art). Lives inside #aceWrap, so it flips
    and runs back with him. */
-#mouthBall{position:absolute;left:80.5%;top:32%;width:19%;aspect-ratio:1/1;z-index:4;opacity:0;transform:scale(.35);transition:opacity .15s,transform .22s cubic-bezier(.2,1.8,.4,1);pointer-events:none}
+#mouthBall{position:absolute;left:80.5%;top:32%;width:19%;aspect-ratio:1/1;z-index:4;opacity:0;transform:scale(1);transition:opacity .15s;pointer-events:none}
 #mouthBall.held{opacity:1;transform:scale(1)}
 #mouthBall svg{width:100%;height:100%}
 svg{pointer-events:none}
