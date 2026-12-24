@@ -54,7 +54,7 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 @keyframes burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}35%{opacity:1}100%{transform:translate(-50%,-90%) scale(1.7) rotate(24deg);opacity:0}}
 .actor{position:absolute;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));z-index:3}
 .count{position:absolute;top:10px;right:12px;z-index:8;background:#FFC400;border:3px solid #0B2A5B;border-radius:999px;padding:6px 16px;font-size:24px;font-weight:900}
-.helperRunner{position:absolute;bottom:4px;left:2%;z-index:2;width:84px;height:84px;pointer-events:none;transition:left .95s ease-in-out}
+.helperRunner{position:absolute;bottom:8px;left:2%;z-index:2;width:84px;height:84px;pointer-events:none;transition:left .95s ease-in-out}
 .helperRunner img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:runbob .22s ease-in-out infinite alternate}
 .helperRunner.flip img{transform:scaleX(-1)}
 .helpers{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
@@ -102,12 +102,12 @@ svg{pointer-events:none}
 #pipTop{left:50%;top:6px;width:132px;height:118px;margin-left:-66px;z-index:4;animation:sway 1.1s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .acorn{position:absolute;top:112px;width:62px;height:62px;z-index:4;transition:top 2.5s linear}
-#basket{position:absolute;bottom:12px;width:132px;height:82px;margin-left:-66px;z-index:5;transition:left .22s;background:#B5651D;border:4px solid #0B2A5B;border-radius:8px 8px 36px 36px;font-size:38px;line-height:70px;cursor:pointer}
+#basket{position:absolute;bottom:6px;width:132px;height:92px;margin-left:-66px;z-index:5;transition:left .22s;background:transparent;border:0;box-shadow:none;font-size:84px;line-height:92px;text-align:center;cursor:pointer}
 .laneBtns{display:flex;justify-content:center;gap:18px}
 .laneBtns button{font-size:36px;padding:12px 36px;min-width:96px;min-height:72px}
 .snowflake{position:absolute;top:-34px;color:#fff;font-size:30px;z-index:5;animation:fall linear infinite;text-shadow:0 1px 3px #0284C7;pointer-events:none}
 @keyframes fall{to{transform:translateY(470px) rotate(240deg)}}
-.findItem{position:absolute;width:min(100px,26vw);height:min(100px,26vw);border-radius:28px;border:4px solid #0B2A5B;background:#fff;padding:11px;cursor:pointer;z-index:4;box-shadow:0 5px 0 rgba(11,42,91,.6);animation:bounce .9s ease-in-out infinite alternate}
+.findItem{position:absolute;width:min(80px,24vw);height:min(80px,24vw);border-radius:28px;border:4px solid #0B2A5B;background:#fff;padding:11px;cursor:pointer;z-index:4;box-shadow:0 5px 0 rgba(11,42,91,.6);animation:bounce .9s ease-in-out infinite alternate}
 .findItem.found{background:#7ED957;animation:cheer .5s ease-in-out 3}
 .findItem.wrong,.memCard.wrong{animation:wiggle .35s}
 @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
@@ -154,7 +154,7 @@ svg{pointer-events:none}
 .sticker.earned{border-style:solid;background:#FFF3C4;animation:popIn .4s ease}
 .sticker.locked{opacity:.45;filter:grayscale(1)}
 @media (max-height:900px){h1{font-size:23px}.stars{font-size:19px;min-height:24px}.level{font-size:16px;margin:2px 0}.map button{width:38px;height:38px;font-size:17px}.progress{height:13px;margin:4px 0}.toggles button{min-height:42px;padding:6px 11px;font-size:15px}.prompt{font-size:21px;padding:7px;margin:6px 0}.feedback{font-size:19px;min-height:28px;margin:5px 0}.btn{padding:11px 22px;min-height:54px;font-size:20px}.btn.big{font-size:24px;padding:13px 28px}.card{padding:10px}}
-@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:8px;width:64px;height:98px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:82px;height:82px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:8px;width:64px;height:98px}#aceWrap{width:150px;height:130px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:70px;height:70px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
 
 /* Pip acorn flip + Wish + Finale */
 .flipWrap{position:absolute;inset:8px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;z-index:3}
@@ -182,7 +182,13 @@ svg{pointer-events:none}
 @keyframes fireworkPop{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}}
 .trophy{font-size:92px;line-height:1;animation:cheer .7s ease-in-out infinite alternate}
 .certificate{border:6px double #B8860B;border-radius:22px;background:#FFF8DC;padding:16px;margin:12px 0;font-size:20px;line-height:1.45}
-@media print{body{background:#fff}.card{box-shadow:none;border:0}.toggles,.map,.progress,#againBtn,#printBtn,.stars,#levelLabel{display:none!important}}
+.certChars{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.certChars img{height:clamp(56px,15vw,96px);width:auto;object-fit:contain;object-position:bottom}
+.certChars img.dog{height:clamp(48px,12vw,78px)}
+.certChars img.small{height:clamp(40px,10vw,64px)}
+.certName{display:block;font-size:clamp(36px,9vw,56px);font-weight:900;color:#0B2A5B;line-height:1.15;margin:4px 0;overflow-wrap:break-word}
+#certNameInput{font:inherit;font-size:22px;font-weight:800;text-align:center;padding:12px;border:4px solid #0B2A5B;border-radius:16px;width:min(320px,86%);margin:8px 0}
+@media print{body{background:#fff}.card{box-shadow:none;border:0}.toggles,.map,.progress,#againBtn,#printBtn,#certNameGate,.stars,#levelLabel{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -233,10 +239,30 @@ svg{pointer-events:none}
     <div id="winStickers"></div>
     <div class="certificate" id="certificate">
       <strong>🏆 Super Helper Certificate 🏆</strong><br>
-      This award goes to a super helper who played all 10 games with Rae, Ace, Moose &amp; Pip!<br>
+      This award goes to
+      <span class="certName" id="certName">a super helper</span>
+      who played all 10 games with Rae, Ace, Moose, Pip, Seth, Josh &amp; Teether!<br>
       ⭐ Moose Digger • Ace Fetcher • Acorn Catcher • Snow Finder • Fort Builder<br>
-      Memory Star • Snow Catcher • Super Artist • Acorn Finder • Wish Maker ⭐<br>
+      Memory Star • Snow Catcher • Super Artist • Acorn Finder • Wish Maker ⭐
+      <div class="certChars" aria-label="Rae, Ace, Moose, Pip, Seth, Josh and Teether">
+        <img src="char-rae.png" alt="Rae">
+        <img class="dog" src="char-ace.png" alt="Ace">
+        <img class="dog" src="char-moose.png" alt="Moose">
+        <img class="small" src="char-pip.png" alt="Pip">
+        <img src="char-seth.png" alt="Seth">
+        <img src="char-josh.png" alt="Josh">
+        <img class="small" src="char-teether.png" alt="Teether">
+      </div>
       <em>Grown-ups: print this page to keep the certificate!</em>
+    </div>
+    <div id="certNameGate">
+      <button class="btn white" id="certNameBtn" type="button">Grown-ups: press &amp; hold to add a name</button>
+      <p class="note hidden" id="certNameHint"></p>
+      <div class="hidden" id="certNameWrap">
+        <label for="certNameInput"><strong>Child's name for the certificate:</strong></label><br>
+        <input id="certNameInput" type="text" maxlength="24" autocomplete="off" placeholder="Type a name">
+        <p class="note">The name stays on this device only. It is never sent anywhere.</p>
+      </div>
     </div>
     <button class="btn white" id="printBtn" type="button">🖨️ Print certificate</button><br>
     <button class="btn green big" id="againBtn" type="button">▶ Play again</button>
@@ -311,22 +337,43 @@ var MELODY=[523,587,659,784,659,587,523,440,523,659,784,880,784,659,587,523];
 function startMusic(){stopMusic();if(!musicOn)return;
  musicTimer=setInterval(function(){if(musicOn)tone(MELODY[musicStep%MELODY.length],.42,0,"music",.035);musicStep++},460)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
-document.addEventListener("pointerdown",function(){ensureAudio();tapSound()});
+document.addEventListener("pointerdown",function(){ensureAudio();tapSound();try{if(window.speechSynthesis&&window.speechSynthesis.resume)window.speechSynthesis.resume()}catch(e){}});
 /* ---- Spoken instructions ---- */
+var speechToken=0,lastSpoken="",lastSpokenAt=0;
 function speak(text){
  if(!voiceOn)return;
  try{
   if(!("speechSynthesis" in window))return;
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text.replace(/[^\w\s!?,.'-]/g,""));
-  u.rate=.92;u.pitch=1.25;u.volume=1;
-  var vs=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
-  for(var i=0;i<vs.length;i++){if(/en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|google us english/i.test(vs[i].name)){u.voice=vs[i];break}}
-  window.speechSynthesis.speak(u);
+  var clean=text.replace(/[^\w\s!?,.'-]/g,"").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  var now=Date.now();
+  if(clean===lastSpoken&&now-lastSpokenAt<400)return; /* no duplicate overlap */
+  lastSpoken=clean;lastSpokenAt=now;
+  var token=++speechToken,synth=window.speechSynthesis;
+  var interrupting=!!(synth.speaking||synth.pending);
+  if(interrupting)synth.cancel(); /* latest line wins; never queue a backlog */
+  if(synth.resume)synth.resume();
+  var utter=function(){
+   if(token!==speechToken||!voiceOn)return;
+   var u=new SpeechSynthesisUtterance(clean);
+   u.rate=.92;u.pitch=1.25;u.volume=1;
+   var vs=synth.getVoices?synth.getVoices():[];
+   for(var i=0;i<vs.length;i++){if(/en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|google us english/i.test(vs[i].name)){u.voice=vs[i];break}}
+   synth.speak(u);
+   if(synth.resume)synth.resume();
+  };
+  /* Chrome can drop an utterance spoken in the same tick as cancel(), so
+     delay only when interrupting. Otherwise speak immediately inside the
+     tap handler, which mobile browsers accept as user-gesture speech. */
+  if(interrupting)setTimeout(utter,60);else utter();
  }catch(e){}
 }
+try{if("speechSynthesis" in window){window.speechSynthesis.getVoices();
+ window.speechSynthesis.onvoiceschanged=function(){window.speechSynthesis.getVoices()}}}catch(e){}
 function sayPrompt(text){$("prompt").textContent=text;speak(text)}
-function sayFeedback(text,speakIt){$("feedback").textContent=text;if(speakIt)speak(text)}
+/* Whatever is written at the bottom is spoken too, unless a caller passes
+   false for a fast action caption that speech would only truncate. */
+function sayFeedback(text,speakIt){$("feedback").textContent=text;if(speakIt!==false)speak(text)}
 /* ---- DOM helpers ---- */
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function bg(kind){var d=el("div","scene "+kind);d.setAttribute("aria-hidden","true");$("stage").appendChild(d);return d}
@@ -336,7 +383,9 @@ function helperBadge(){
  var i=el("img");i.src=helper.img;i.alt=helper.name+" running to help";wrap.appendChild(i);
  $("stage").appendChild(wrap);runnerEl=wrap;runnerX=2;wrap.style.left="2%";
  function runTo(pct){
-  pct=Math.max(1,Math.min(76,pct));
+  var stageW=$("stage").clientWidth||760;
+  var maxLeft=Math.max(1,100-(((wrap.offsetWidth||84)/stageW)*100)-1);
+  pct=Math.max(1,Math.min(maxLeft,pct));
   wrap.classList.toggle("flip",pct<runnerX-1);
   runnerX=pct;wrap.style.left=pct+"%";
  }
@@ -383,7 +432,7 @@ function renderStickers(){
  var w=$("winStickers");w.innerHTML="";w.appendChild(stickerBookHTML());
 }
 function startGame(){clearTimers();started=true;level=0;show("game");ensureAudio();startMusic();
- speak(helper.line);loadLevel()}
+ loadLevel()} /* level prompt is the spoken line; helper line already spoke on select */
 function loadLevel(){
  clearTimers();levelDone=false;
  $("stage").innerHTML="";$("controls").innerHTML="";$("feedback").textContent="";
@@ -504,14 +553,14 @@ function level2(){
    windupAt=380;
    throwerEl.classList.add("picking");
    placeBall(g.heldLeft,g.heldBottom,"left .38s ease-in-out,bottom .38s ease-in-out,opacity .15s");
-   sayFeedback(thrower.name+" picks up the ball! 🎾");
+   sayFeedback(thrower.name+" picks up the ball! 🎾",false);
    later(function(){throwerEl.classList.remove("picking")},560);
   }
   var releaseAt=windupAt+300;
   /* Wind up, then the ball leaves the thrower's hand/paw. */
   later(function(){
    throwerEl.classList.add("throwing");
-   sayFeedback(thrower.name+" throws the ball! Go, Ace, go! 🐾");
+   sayFeedback(thrower.name+" throws the ball! Go, Ace, go! 🐾",false);
    tone(784,.2,0);tone(988,.2,.15);
   },windupAt);
   later(function(){
@@ -525,13 +574,13 @@ function level2(){
   later(function(){
    ace.classList.remove("running");ace.classList.add("grab");
    ball.style.opacity="0";mouthBall.classList.add("held");
-   sayFeedback("Ace grabbed the ball in his mouth! 🎾");chime();
+   sayFeedback("Ace grabbed the ball in his mouth! 🎾",false);chime();
   },releaseAt+1250);
   /* Turn around and carry it back to the thrower, held the whole way. */
   later(function(){
    ace.classList.remove("grab");ace.classList.add("flip","running");
    ace.style.left=g.aceHome+"px";
-   sayFeedback("Ace brings it back to "+thrower.name+"! 🐾");
+   sayFeedback("Ace brings it back to "+thrower.name+"! 🐾",false);
   },releaseAt+1700);
   /* Drop it: ball falls from Ace's mouth and rolls to the thrower's feet. */
   later(function(){
@@ -584,8 +633,8 @@ function level3(){
    if(a.parentNode)a.parentNode.removeChild(a);
    if(levelDone)return;
    if(aLane===lane){caught++;chime();setCount("🌰 "+caught+" / 5");
-    sayFeedback(pick(PRAISE)+" Pip cheers! 🐿️");
-    if(caught>=5){completeLevel("⭐ Five acorns caught!");return}
+    if(caught>=5){completeLevel("⭐ Hooray! Five acorns caught! Pip cheers! 🐿️");return}
+    sayFeedback("Hooray! An acorn caught! Pip cheers! 🐿️",true);
    }else{boop();sayFeedback("Oops, it bounced away! Next one! 👀",true)}
    later(drop,420);
   },2650);
@@ -598,11 +647,13 @@ function level4(){
  snowfall(26);
  var all=[{id:"mitten",name:"the red mitten"},{id:"boot",name:"the duck boot"},
           {id:"duck",name:"the yellow duck"},{id:"stick",name:"the fancy stick"}];
- var spots=shuffle([{x:6,y:12},{x:72,y:10},{x:40,y:52},{x:8,y:56}]);
+ /* Squares stay in the upper stage; the bottom lane is reserved so the
+     running helper is always fully visible, never behind a square. */
+ var spots=shuffle([{x:3,y:2},{x:38,y:2},{x:20,y:31},{x:70,y:30}]);
  var items=shuffle(all).map(function(it,i){it.x=spots[i].x;it.y=spots[i].y;return it});
  var order=shuffle(items.map(function(_,i){return i}));
  var step=0;countBadge("❄ 0 / 4");
- function prompt(){sayPrompt("❄️ Can you find "+items[order[step]].name+"?")}
+ function prompt(prefix){sayPrompt((prefix?prefix+" ":"")+"❄️ Can you find "+items[order[step]].name+"?")}
  prompt();
  items.forEach(function(it,i){
   var b=el("button","findItem",ICONS[it.id]);b.type="button";
@@ -612,7 +663,7 @@ function level4(){
    if(levelDone||b.classList.contains("found"))return;
    if(i===order[step]){b.classList.add("found");chime();step++;setCount("❄ "+step+" / 4");
     if(step>=4)completeLevel("⭐ Snowy treasures found!");
-    else{sayFeedback(pick(PRAISE));prompt()}
+    else{var praise=pick(PRAISE);sayFeedback(praise,false);prompt(praise)}
    }else{boop();b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
     sayFeedback("Good try! Look for "+items[order[step]].name+".",true)}
   });
@@ -789,7 +840,7 @@ function level8(){
  var defaults={},regions=[];
  var nodes=wrap.querySelectorAll?wrap.querySelectorAll("[data-region]"):[];
  for(var i=0;i<nodes.length;i++){regions.push(nodes[i]);defaults[nodes[i].getAttribute("data-region")]=nodes[i].getAttribute("fill")}
- var colors=["#E0002B","#FF8A00","#FFC400","#7ED957","#29C5FF","#B388FF","#FF8AC2","#FFFFFF"];
+ var colors=["#E0002B","#FF8A00","#FFC400","#7ED957","#29C5FF","#B388FF","#FF8AC2","#FFFFFF","#000000"];
  var chosen=colors[0],colored={};
  var pal=el("div","palette");$("stage").appendChild(pal);
  colors.forEach(function(c,i){
@@ -828,7 +879,7 @@ function level8(){
 
 /* GAME 9: help Pip find acorns — flip the leaves */
 function level9(){
- sayPrompt("🌰 Help Pip find the acorns! Tap a leaf to flip it over. Find three acorns!");
+ sayPrompt("🌰 Help Pip find the acorns! Tap a leaf or a rock to flip it over. Find three acorns!");
  bg("yard");
  countBadge("🌰 0 / 3");
  var wrap=el("div","flipWrap");$("stage").appendChild(wrap);
@@ -843,7 +894,7 @@ function level9(){
  var found=0,decoyI=0;
  hides.forEach(function(hasAcorn,i){
   var b=el("button","flipCard");b.type="button";
-  b.setAttribute("aria-label","flip leaf "+(i+1));
+  b.setAttribute("aria-label","flip a leaf or a rock "+(i+1));
   b.setAttribute("data-acorn",hasAcorn?"yes":"no");
   var inner=el("div","flipInner");
   inner.appendChild(el("div","flipFace flipFront",covers[i]));
@@ -854,11 +905,11 @@ function level9(){
    b.classList.add("flipped");popSound();
    if(hasAcorn){
     b.classList.add("found");found++;chime();setCount("🌰 "+found+" / 3");
-    if(found>=3)later(function(){completeLevel("⭐ Pip found three acorns! Thank you, helper! 🐿️")},650);
-    else sayFeedback(pick(PRAISE)+" An acorn for Pip! "+(3-found)+" to go!",true);
+    if(found>=3)later(function(){completeLevel("⭐ Hooray! Pip found three acorns! Thank you, helper! 🐿️")},650);
+    else sayFeedback("Hooray! An acorn for Pip! "+(3-found)+" to go!",true);
    }else{
     boop();
-    sayFeedback("No acorn there! Flip another leaf! 👀",true);
+    sayFeedback("No acorn there! Flip another leaf or rock! 👀",true);
    }
   });
  });
@@ -966,7 +1017,7 @@ function wireToggle(id,get,set){
  });
 }
 wireToggle("voiceBtn",function(){return voiceOn},function(v){
- voiceOn=v;if(!v){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
+ voiceOn=v;if(!v){speechToken++;lastSpoken="";try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
  else speak("Voice on!");
 });
 wireToggle("musicBtn",function(){return musicOn},function(v){
@@ -991,6 +1042,32 @@ $("resetBtn").addEventListener("click",function(){
  stickers=[];save("raeStickers",stickers);setStars();renderStickers();
  sayFeedback("Stickers reset.");
 });
+/* ---- Certificate name (grown-up gated, local only) ---- */
+function applyCertName(){
+ var raw=String(load("raeCertName","")||"").slice(0,24);
+ $("certName").textContent=raw.trim()||"a super helper";
+ if($("certNameInput").value!==raw)$("certNameInput").value=raw;
+}
+applyCertName();
+$("certNameInput").addEventListener("input",function(){
+ save("raeCertName",String($("certNameInput").value||"").slice(0,24));applyCertName();
+});
+var certNameTimer=null;
+$("certNameBtn").addEventListener("pointerdown",function(){
+ certNameTimer=setTimeout(function(){
+  $("certNameWrap").classList.remove("hidden");chime();
+  if($("certNameInput").focus)$("certNameInput").focus();
+ },1400);
+});
+["pointerup","pointerleave"].forEach(function(ev){
+ $("certNameBtn").addEventListener(ev,function(){if(certNameTimer)clearTimeout(certNameTimer)});
+});
+$("certNameBtn").addEventListener("click",function(){
+ if($("certNameWrap").classList.contains("hidden")){
+  $("certNameHint").textContent="Grown-ups: press and hold the button to add your child's name to the certificate.";
+  $("certNameHint").classList.remove("hidden");
+ }
+});
 /* ---- Navigation ---- */
 $("stickersBtn").addEventListener("click",function(){
  renderStickers();$("startStickers").classList.toggle("hidden");chime();
@@ -1002,8 +1079,7 @@ $("nextBtn").addEventListener("click",function(){
  else{
   clearTimers();show("win");renderStickers();fanfare();
   $("levelLabel").textContent="You win! 🏆 "+stickers.length+" of 10 stickers!";
-  startFinale();
-  speak("Hooray! You found the fancy stick! Great helping, friend!");
+  startFinale(); /* finale speaks the congratulations; no second line to cancel it */
  }
 });
 $("replayBtn").addEventListener("click",function(){loadLevel()});
