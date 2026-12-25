@@ -82,7 +82,7 @@ h1{font-size:clamp(26px,6.5vw,44px);margin:4px 0;line-height:1.08}
 #fetchThrower[data-thrower="seth"]{width:144px;height:224px}
 #fetchThrower[data-thrower="josh"]{width:100px;height:216px}
 #fetchThrower[data-thrower="moose"]{width:198px;height:190px}
-#fetchThrower[data-thrower="teether"]{width:116px;height:74px}
+#fetchThrower[data-thrower="teether"]{width:116px;height:74px;transform:scaleX(-1)}/* Teether art faces left; flip so he faces Ace/ball (James, Dec 24). Moose/Pip art already faces right, kids face front. */
 #fetchThrower[data-thrower="pip"]{width:80px;height:72px}
 #fetchThrower img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transform-origin:50% 100%;animation:throwerIdle 1.6s ease-in-out infinite alternate;will-change:transform}
 @keyframes throwerIdle{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) translateY(-3px)}}
@@ -660,7 +660,7 @@ function level2(){
     than Ace, Moose the bigger dog, Teether small, Pip tiny. */
  var SCALE={rae:[108,224,86,178,.82,.44],seth:[144,224,114,178,.86,.38],
   josh:[100,216,80,172,.84,.40],moose:[198,190,150,144,.74,.17],
-  teether:[116,74,92,59,.22,.24],pip:[80,72,62,56,.88,.26]};
+  teether:[116,74,92,59,.78,.24],pip:[80,72,62,56,.88,.26]};/* Teether flipped to face Ace: held ball at his front paw on the right */
  function geom(){
   var stage=$("stage"),W=stage.clientWidth||760,mobile=W<=540;
   var s=SCALE[thrower.id]||SCALE.rae;
