@@ -443,37 +443,67 @@ var speechToken=0,lastSpoken="",lastSpokenAt=0;
    narrator device voice. Any line without a recorded clip, or a clip
    that fails to load/play, falls back to the device voice. */
 var CLIPS={"rae|Hi! I'm Rae! Let's play!":["audio/voice-rae.mp3",0.0,2.498],"rae|Hi, friend! Rae here! Let's go!":["audio/voice-rae.mp3",2.898,2.881],"rae|Yay! Let's play together!":["audio/voice-rae.mp3",6.179,2.051],"rae|Great job! Ace dropped the ball at Rae's feet! Throw again!":["audio/voice-rae.mp3",8.63,4.372],"rae|You did it! Ace dropped the ball at Rae's feet! Throw again!":["audio/voice-rae.mp3",13.401,4.113],"rae|Wonderful! Ace dropped the ball at Rae's feet! Throw again!":["audio/voice-rae.mp3",17.915,4.24],"rae|Hooray! Ace dropped the ball at Rae's feet! Throw again!":["audio/voice-rae.mp3",22.555,4.179],"rae|Super helping! Ace dropped the ball at Rae's feet! Throw again!":["audio/voice-rae.mp3",27.134,4.351],"rae|Green jacket, red duck boots! That's Rae!":["audio/voice-rae.mp3",31.885,3.139],"rae|Hooray! You played all ten games! You are a super helper! Rae, Ace, Moose and Pip are so proud of you!":["audio/voice-rae.mp3",35.424,8.259],"ace|Woof! Ace is ready!":["audio/voice-ace.mp3",0.0,2.052],"ace|Woof woof! Let's fetch and play!":["audio/voice-ace.mp3",2.452,2.395],"ace|Ace is here! Let's go, friend!":["audio/voice-ace.mp3",5.247,2.091],"ace|Ace fetched three times for Rae! Good boy, Ace! You earned the Ace Fetcher sticker!":["audio/voice-ace.mp3",7.738,5.349],"ace|Ace fetched three times for Moose! Good boy, Ace! You earned the Ace Fetcher sticker!":["audio/voice-ace.mp3",13.487,5.521],"ace|Ace fetched three times for Pip! Good boy, Ace! You earned the Ace Fetcher sticker!":["audio/voice-ace.mp3",19.408,5.325],"ace|Ace fetched three times for Seth! Good boy, Ace! You earned the Ace Fetcher sticker!":["audio/voice-ace.mp3",25.133,5.536],"ace|Ace fetched three times for Josh! Good boy, Ace! You earned the Ace Fetcher sticker!":["audio/voice-ace.mp3",31.069,5.34],"ace|Ace fetched three times for Teether! Good boy, Ace! You earned the Ace Fetcher sticker!":["audio/voice-ace.mp3",36.809,5.617],"moose|Moose is ready to dig!":["audio/voice-moose.mp3",0.0,2.247],"moose|Hee hee! Moose is ready!":["audio/voice-moose.mp3",2.647,2.329],"moose|Let's dig and play! Moose is here!":["audio/voice-moose.mp3",5.377,2.73],"moose|Great job! Moose giggles!":["audio/voice-moose.mp3",8.507,2.589],"moose|You did it! Moose giggles!":["audio/voice-moose.mp3",11.496,2.278],"moose|Wonderful! Moose giggles!":["audio/voice-moose.mp3",14.174,2.288],"moose|Hooray! Moose giggles!":["audio/voice-moose.mp3",16.861,1.955],"moose|Super helping! Moose giggles!":["audio/voice-moose.mp3",19.216,2.734],"moose|Just dirt! Watch for Moose!":["audio/voice-moose.mp3",22.351,2.622],"moose|Moose popped up five times! You earned the Moose Digger sticker!":["audio/voice-moose.mp3",25.373,4.226],"moose|Great job! Ace dropped the ball at Moose's feet! Throw again!":["audio/voice-moose.mp3",29.999,4.128],"moose|You did it! Ace dropped the ball at Moose's feet! Throw again!":["audio/voice-moose.mp3",34.527,4.225],"moose|Wonderful! Ace dropped the ball at Moose's feet! Throw again!":["audio/voice-moose.mp3",39.152,3.951],"moose|Hooray! Ace dropped the ball at Moose's feet! Throw again!":["audio/voice-moose.mp3",43.503,4.035],"moose|Super helping! Ace dropped the ball at Moose's feet! Throw again!":["audio/voice-moose.mp3",47.938,4.075],"pip|Hi hi! I'm Pip! Let's play!":["audio/voice-pip.mp3",0.0,2.58],"pip|Wheee! Pip is ready! Let's go!":["audio/voice-pip.mp3",2.98,2.436],"pip|Hello, friend! Pip wants to play!":["audio/voice-pip.mp3",5.816,2.429],"pip|Great job! Ace dropped the ball at Pip's feet! Throw again!":["audio/voice-pip.mp3",8.645,4.013],"pip|You did it! Ace dropped the ball at Pip's feet! Throw again!":["audio/voice-pip.mp3",13.058,3.756],"pip|Wonderful! Ace dropped the ball at Pip's feet! Throw again!":["audio/voice-pip.mp3",17.213,3.733],"pip|Hooray! Ace dropped the ball at Pip's feet! Throw again!":["audio/voice-pip.mp3",21.346,4.126],"pip|Super helping! Ace dropped the ball at Pip's feet! Throw again!":["audio/voice-pip.mp3",25.873,3.934],"pip|Hooray! An acorn caught! Pip cheers!":["audio/voice-pip.mp3",30.206,3.026],"pip|Wheee! You caught it! Pip is so happy!":["audio/voice-pip.mp3",33.633,2.992],"pip|Yippee! Another acorn for Pip!":["audio/voice-pip.mp3",37.025,2.222],"pip|You did it! Pip does a happy wiggle!":["audio/voice-pip.mp3",39.646,2.877],"pip|Super catching! Pip says thank you!":["audio/voice-pip.mp3",42.923,2.625],"pip|Got it! Pip's tail is wiggling!":["audio/voice-pip.mp3",45.948,2.462],"pip|Oops, it bounced away! Next one!":["audio/voice-pip.mp3",48.81,2.426],"pip|So close! Pip will drop another one!":["audio/voice-pip.mp3",51.636,3.086],"pip|Bounce! Watch the next acorn!":["audio/voice-pip.mp3",55.123,2.055],"pip|Hooray! Five acorns caught! Pip cheers! You earned the Acorn Catcher sticker!":["audio/voice-pip.mp3",57.577,5.64],"pip|Wheee! Five acorns! Pip is so proud of you! You earned the Acorn Catcher sticker!":["audio/voice-pip.mp3",63.617,6.195],"pip|Yippee! You caught them all! Thank you, helper! You earned the Acorn Catcher sticker!":["audio/voice-pip.mp3",70.212,5.683],"pip|Hooray! An acorn for Pip! 2 to go!":["audio/voice-pip.mp3",76.295,2.798],"pip|Hooray! An acorn for Pip! 1 to go!":["audio/voice-pip.mp3",79.492,3.061],"pip|Yippee! You found one! 2 to go!":["audio/voice-pip.mp3",82.953,2.36],"pip|Yippee! You found one! 1 to go!":["audio/voice-pip.mp3",85.713,2.696],"pip|Wheee! Pip is so excited! 2 to go!":["audio/voice-pip.mp3",88.808,2.947],"pip|Wheee! Pip is so excited! 1 to go!":["audio/voice-pip.mp3",92.156,3.032],"pip|You found it! Pip does a happy wiggle! 2 to go!":["audio/voice-pip.mp3",95.588,3.115],"pip|You found it! Pip does a happy wiggle! 1 to go!":["audio/voice-pip.mp3",99.103,3.612],"pip|No acorn there! Flip another leaf or rock!":["audio/voice-pip.mp3",103.115,2.893],"pip|Not there! Pip says, keep looking!":["audio/voice-pip.mp3",106.408,2.386],"pip|Ooh, so close! Flip another leaf or rock!":["audio/voice-pip.mp3",109.195,3.746],"pip|No acorn under that one! Try again, friend!":["audio/voice-pip.mp3",113.34,2.823],"pip|Hooray! Pip found three acorns! Thank you, helper! You earned the Acorn Finder sticker!":["audio/voice-pip.mp3",116.563,6.444],"pip|Wheee! Three acorns for Pip! You are a super finder! You earned the Acorn Finder sticker!":["audio/voice-pip.mp3",123.407,6.591],"pip|Yippee! Pip has all three acorns! Thank you, friend! You earned the Acorn Finder sticker!":["audio/voice-pip.mp3",130.398,6.594],"seth|Hi! I'm Seth! Let's play!":["audio/voice-seth.mp3",0.0,2.227],"seth|Seth here! Ready when you are!":["audio/voice-seth.mp3",2.627,2.226],"seth|Let's go, friend! Seth will help!":["audio/voice-seth.mp3",5.253,2.103],"seth|Great job! Ace dropped the ball at Seth's feet! Throw again!":["audio/voice-seth.mp3",7.756,4.229],"seth|You did it! Ace dropped the ball at Seth's feet! Throw again!":["audio/voice-seth.mp3",12.386,4.141],"seth|Wonderful! Ace dropped the ball at Seth's feet! Throw again!":["audio/voice-seth.mp3",16.927,4.069],"seth|Hooray! Ace dropped the ball at Seth's feet! Throw again!":["audio/voice-seth.mp3",21.396,4.146],"seth|Super helping! Ace dropped the ball at Seth's feet! Throw again!":["audio/voice-seth.mp3",25.942,4.298],"josh|Hi! I'm Josh! Let's play!":["audio/voice-josh.mp3",0.0,2.237],"josh|Josh here! This will be fun!":["audio/voice-josh.mp3",2.637,2.108],"josh|Woo hoo! Let's play together!":["audio/voice-josh.mp3",5.145,2.05],"josh|Great job! Ace dropped the ball at Josh's feet! Throw again!":["audio/voice-josh.mp3",7.595,3.949],"josh|You did it! Ace dropped the ball at Josh's feet! Throw again!":["audio/voice-josh.mp3",11.944,3.761],"josh|Wonderful! Ace dropped the ball at Josh's feet! Throw again!":["audio/voice-josh.mp3",16.105,4.118],"josh|Hooray! Ace dropped the ball at Josh's feet! Throw again!":["audio/voice-josh.mp3",20.623,3.96],"josh|Super helping! Ace dropped the ball at Josh's feet! Throw again!":["audio/voice-josh.mp3",24.984,3.994],"teether|Yip yip! Teether is ready!":["audio/voice-teether.mp3",0.0,2.223],"teether|Yip! Let's play, friend!":["audio/voice-teether.mp3",2.623,1.926],"teether|Teether is here! Yip yip hooray!":["audio/voice-teether.mp3",4.949,2.932],"teether|Great job! Ace dropped the ball at Teether's feet! Throw again!":["audio/voice-teether.mp3",8.281,4.141],"teether|You did it! Ace dropped the ball at Teether's feet! Throw again!":["audio/voice-teether.mp3",12.822,4.119],"teether|Wonderful! Ace dropped the ball at Teether's feet! Throw again!":["audio/voice-teether.mp3",17.341,4.108],"teether|Hooray! Ace dropped the ball at Teether's feet! Throw again!":["audio/voice-teether.mp3",21.849,4.212],"teether|Super helping! Ace dropped the ball at Teether's feet! Throw again!":["audio/voice-teether.mp3",26.461,4.63]};
-var clipAudio={},clipTimer=null,clipPlaying=null;
-function stopClip(){if(clipTimer){clearTimeout(clipTimer);clipTimer=null}
- if(clipPlaying){try{clipPlaying.pause()}catch(e){}clipPlaying=null}}
+var clipAudio={},clipPlaying=null,clipCleanup=null;
+function stopClip(){
+ if(clipCleanup){var c=clipCleanup;clipCleanup=null;c()}
+ /* Pause every character file, not just the last one started, so no
+    earlier clip can keep talking under a new line. */
+ for(var f in clipAudio){try{clipAudio[f].pause()}catch(e){}}
+ clipPlaying=null;
+}
 function playClip(clip,text,who,token){
  var file=clip[0],start=clip[1],dur=clip[2];
  var a=clipAudio[file];
  if(!a){a=new Audio(file);a.preload="auto";clipAudio[file]=a}
- var failed=false;
- function fallback(){if(failed||token!==speechToken||!voiceOn)return;failed=true;
-  stopClip();speakSynth(text,who,token,true)}
- a.onerror=fallback;
+ var begun=false,started=false,settled=false;
+ var metaTimer=null,stopTimer=null;
+ function cleanup(){
+  if(metaTimer){clearTimeout(metaTimer);metaTimer=null}
+  if(stopTimer){clearTimeout(stopTimer);stopTimer=null}
+  a.removeEventListener("loadedmetadata",begin);
+  a.removeEventListener("playing",onPlaying);
+  if(a.onerror===onError)a.onerror=null;
+ }
+ clipCleanup=cleanup;
+ function onPlaying(){started=true}
+ function fallback(){
+  /* Only fall back if the recording never actually started. Once it is
+     playing, a late timer/error must never add the device voice on top
+     of it -- that was the echo. */
+  if(started||settled||token!==speechToken||!voiceOn)return;
+  settled=true;stopClip();speakSynth(text,who,token,true);
+ }
+ function onError(){fallback()}
+ a.onerror=onError;
+ a.addEventListener("playing",onPlaying);
  clipPlaying=a;
- var begin=function(){
-  if(token!==speechToken||!voiceOn)return;
+ function begin(){
+  if(begun||settled||token!==speechToken||!voiceOn)return;
+  begun=true;
+  /* Cancel the load-fallback timer now that metadata arrived. Leaving
+     it armed made it fire 4s later and repeat the line in the device
+     voice over/after the recording. */
+  if(metaTimer){clearTimeout(metaTimer);metaTimer=null}
   try{a.currentTime=start}catch(e){}
-  var p=a.play();
-  if(p&&p.catch)p.catch(fallback);
-  clipTimer=setTimeout(function(){if(token===speechToken)stopClip()},Math.round(dur*1000)+120);
- };
+  var p;
+  try{p=a.play()}catch(e){fallback();return}
+  if(p&&p.then)p.then(function(){started=true},function(){fallback()});
+  stopTimer=setTimeout(function(){
+   if(token===speechToken){settled=true;stopClip()}
+  },Math.round(dur*1000)+120);
+ }
  /* Seeking before metadata loads can reset to 0 on some phones, which
     would play the wrong line; wait for metadata on first use of a file. */
  if(a.readyState>=1)begin();
- else{a.addEventListener("loadedmetadata",begin,{once:true});
-  clipTimer=setTimeout(fallback,4000)}
+ else{a.addEventListener("loadedmetadata",begin);
+  metaTimer=setTimeout(fallback,4000)}
 }
 function speak(text,who){
  if(!voiceOn)return;
  var clean=text.replace(/[^\w\s!?,.'-]/g,"").replace(/\s+/g," ").trim();
  if(!clean)return;
  var now=Date.now(),key=(who||"narrator")+":"+clean;
- if(key===lastSpoken&&now-lastSpokenAt<400)return;
+ if(key===lastSpoken&&now-lastSpokenAt<1000)return;
  lastSpoken=key;lastSpokenAt=now;
  var token=++speechToken;
  stopClip();
@@ -496,7 +526,7 @@ function speakSynth(clean,who,token,fromFallback){
    u.rate=v.rate;u.pitch=v.pitch;u.volume=1;
    var vs=synth.getVoices?synth.getVoices():[];
    for(var i=0;i<vs.length;i++){if(/en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|google us english/i.test(vs[i].name)){u.voice=vs[i];break}}
-   synth.speak(u);
+   stopClip();synth.speak(u);
    if(synth.resume)synth.resume();
   };
   if(interrupting||fromFallback)setTimeout(utter,60);else utter();
@@ -613,9 +643,8 @@ function level1(){
   b.addEventListener("click",function(){
    if(levelDone)return;
    if(i===active){hits++;popSound();chime();setCount("⭐ "+hits+" / 5");
-    sayFeedback(pickPraise()+" Moose giggles! 🐶",true,"moose");
     if(hits>=5){b.classList.add("up");completeLevel("⭐ Moose popped up five times!","moose")}
-    else pop();
+    else{sayFeedback(pickPraise()+" Moose giggles! 🐶",true,"moose");pop()}
    }else{boop();b.classList.remove("puff");void b.offsetWidth;b.classList.add("puff");
     sayFeedback("Just dirt! Watch for Moose! 👀",true,"moose")}
   });
@@ -951,10 +980,9 @@ function level7(){
    if(done||levelDone)return;done=true;
    f.classList.add("caught");f.textContent="⭐";caught++;
    popSound();setCount("❄ "+caught+" / 8");
-   sayFeedback(pickPraise());
    later(function(){if(f.parentNode)f.parentNode.removeChild(f)},420);
    if(caught>=8)completeLevel("⭐ Eight snowflakes caught!");
-   else spawn();
+   else{sayFeedback(pickPraise());spawn()}
   });
   $("stage").appendChild(f);
   later(function(){if(!done&&f.parentNode)f.parentNode.removeChild(f)},6200);
