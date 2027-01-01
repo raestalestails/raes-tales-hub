@@ -171,6 +171,13 @@
   footer a.mini-link:hover img.mini,footer a.mini-link:focus-visible img.mini{transform:translateY(-3px) scale(1.08);border-color:var(--yellow)}
   footer a.mini-link:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
   footer img.mini{transition:transform .15s ease}
+
+  .listen-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  a.tile{display:flex;align-items:center;gap:12px;padding:18px;border:4px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);font-size:21px;font-weight:900;text-decoration:none;color:#fff;line-height:1.2}
+  a.tile:hover{transform:translateY(3px);box-shadow:0 3px 0 var(--ink)} a.tile:focus-visible{outline:5px solid var(--ink);outline-offset:3px}
+  a.tile .ico{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:24px;border:3px solid var(--ink)}
+  a.tile.wide{grid-column:1/-1;font-size:24px}
+  @media(max-width:560px){.listen-tiles{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto} a.btn{transition:none}
   }
@@ -197,6 +204,7 @@
     <p class="note">Moose builds a cozy blanket fort, but Ace gets politely stuck in the little door — so everyone rebuilds it bigger. A funny story for kids about kindness.</p>
     <a class="btn b-red" href="https://youtu.be/ZjZpjt0Vlp8"><img class="thumb" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Watch this week's story</a>
     <a class="btn b-white" href="episodes/blanket-fort/"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">About this episode</a>
+    <a class="btn b-purple" href="episodes/"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Browse all episodes</a>
     <p class="note">Last week: <a href="episodes/mitten-mix-up/">Moose Lost Rae's Mitten in the Snow</a> · <a href="episodes/favorite-moments/">Favorite Moments compilation</a></p>
   </section>
 
@@ -216,21 +224,7 @@
     <h2 id="listen-h"><img class="face" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Listen to the kids podcast</h2>
     <p class="note">The same gentle stories as a podcast for car rides, quiet time, and bedtime listening.</p>
     <img class="banner" src="art/listen-cozy.jpg" width="840" height="498" loading="lazy" alt="Rae with her blue star backpack and the wish jar, Moose sitting beside her and Ace curled up asleep">
-    <a class="btn b-green" href="https://open.spotify.com/show/31sbljm6NnEYH7nQx2gKBE"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Spotify</a>
-    <a class="btn b-purple" href="https://podcasts.apple.com/us/podcast/raes-tales-with-tails/id6847356202"><img class="thumb" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">Apple Podcasts</a>
-    <div class="grid">
-      <a class="btn b-red" href="https://www.iheart.com/podcast/1333-raes-tales-with-tails-352416389/"><img class="thumb" src="art/seth.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">iHeart</a>
-      <a class="btn b-blue" href="https://www.pandora.com/podcast/raes-tales-with-tails/PC:1001126912"><img class="thumb" src="art/josh.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Pandora</a>
-      <a class="btn b-orange" href="https://pca.st/d0g6wb7r"><img class="thumb" src="art/teether.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Pocket Casts</a>
-      <a class="btn b-pink" href="https://tunein.com/radio/p4883868"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">TuneIn</a>
-      <a class="btn b-teal" href="https://deezer.com/show/1003895762"><img class="thumb" src="art/ace.jpg" width="320" height="320" alt="" aria-hidden="true">Deezer</a>
-      <a class="btn b-yellow" href="https://podcastaddict.com/podcast/rae-s-tales-with-tails/7446620"><img class="thumb" src="art/moose.jpg" width="320" height="320" alt="" aria-hidden="true">Podcast Addict</a>
-      <a class="btn b-green" href="https://www.podbean.com/podcast-detail/fqdnh-3bca52/Rae%27s-Tales-with-Tails-Podcast"><img class="thumb" src="art/pip.jpg" width="320" height="320" alt="" aria-hidden="true">Podbean</a>
-      <a class="btn b-purple" href="https://music.amazon.com/podcasts/5d6ffa67-4d7f-44b8-b4d7-3ff992aa1e3b"><img class="thumb" src="art/seth.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Amazon Music</a>
-      <a class="btn b-red" href="https://www.podchaser.com/podcasts/raes-tales-with-tails-6712103"><img class="thumb" src="art/josh.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Podchaser</a>
-      <a class="btn b-blue" href="https://castbox.fm/channel/Rae's-Tales-with-Tails-id7533131?country=us"><img class="thumb" src="art/teether.jpg?v=1" width="320" height="320" alt="" aria-hidden="true">Castbox</a>
-      <a class="btn b-orange" href="https://goodpods.com/podcasts/raes-tales-with-tails-stories-for-kids-778303"><img class="thumb" src="art/rae.jpg" width="320" height="320" alt="" aria-hidden="true">Goodpods</a>
-    </div>
+    <div class="listen-tiles"><a class="tile wide" style="background:#1DB954" href="https://open.spotify.com/show/31sbljm6NnEYH7nQx2gKBE"><span class="ico" aria-hidden="true">♫</span>Spotify</a><a class="tile wide" style="background:#872EC4" href="https://podcasts.apple.com/us/podcast/raes-tales-with-tails/id6847356202"><span class="ico" aria-hidden="true">🎧</span>Apple Podcasts</a><a class="tile" style="background:#C6002B" href="https://www.iheart.com/podcast/1333-raes-tales-with-tails-352416389/"><span class="ico" aria-hidden="true">♥</span>iHeart</a><a class="tile" style="background:#005483" href="https://www.pandora.com/podcast/raes-tales-with-tails/PC:1001126912"><span class="ico" aria-hidden="true">P</span>Pandora</a><a class="tile" style="background:#F43E37" href="https://pca.st/d0g6wb7r"><span class="ico" aria-hidden="true">◉</span>Pocket Casts</a><a class="tile" style="background:#14D8CC" href="https://tunein.com/radio/p4883868"><span class="ico" aria-hidden="true">T</span>TuneIn</a><a class="tile" style="background:#A238FF" href="https://deezer.com/show/1003895762"><span class="ico" aria-hidden="true">D</span>Deezer</a><a class="tile" style="background:#F4842C" href="https://podcastaddict.com/podcast/rae-s-tales-with-tails/7446620"><span class="ico" aria-hidden="true">+</span>Podcast Addict</a><a class="tile" style="background:#6CB33F" href="https://www.podbean.com/podcast-detail/fqdnh-3bca52/Rae%27s-Tales-with-Tails-Podcast"><span class="ico" aria-hidden="true">●</span>Podbean</a><a class="tile" style="background:#00A8E1" href="https://music.amazon.com/podcasts/5d6ffa67-4d7f-44b8-b4d7-3ff992aa1e3b"><span class="ico" aria-hidden="true">a</span>Amazon Music</a><a class="tile" style="background:#E94F37" href="https://www.podchaser.com/podcasts/raes-tales-with-tails-6712103"><span class="ico" aria-hidden="true">P</span>Podchaser</a><a class="tile" style="background:#F55B23" href="https://castbox.fm/channel/Rae's-Tales-with-Tails-id7533131?country=us"><span class="ico" aria-hidden="true">C</span>Castbox</a><a class="tile" style="background:#5B2EE5" href="https://goodpods.com/podcasts/raes-tales-with-tails-stories-for-kids-778303"><span class="ico" aria-hidden="true">G</span>Goodpods</a></div>
   </section>
 
   <section class="color" id="coloring-book" aria-labelledby="color-h">
