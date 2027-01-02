@@ -129,21 +129,21 @@ svg{pointer-events:none}
 .celebrate{font-size:clamp(28px,7vw,42px);font-weight:900}
 /* Fort */
 .fortScene{position:absolute;inset:0;background:linear-gradient(180deg,#FFE8B8,#FFD28A 65%,#C98A4B)}
-.fortFrame{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:min(430px,86%);height:calc(100% - 132px);min-height:150px;border:6px dashed #0B2A5B;border-radius:160px 160px 24px 24px;background:rgba(255,255,255,.35);z-index:2}
-.slot{position:absolute;width:min(104px,25vw);height:min(104px,25vw);border-radius:28px;border:4px dashed #0B2A5B;background:rgba(255,255,255,.75);padding:12px;cursor:pointer;z-index:3}
+.fortFrame{position:absolute;left:50%;top:38px;transform:translateX(-50%);width:min(560px,92%);height:calc(100% - 132px);min-height:150px;border:6px dashed #0B2A5B;border-radius:160px 160px 24px 24px;background:rgba(255,255,255,.35);z-index:2}
+.slot{position:absolute;width:min(92px,20vw);height:min(92px,20vw);border-radius:24px;border:4px dashed #0B2A5B;background:rgba(255,255,255,.82);padding:8px 8px 20px;cursor:pointer;z-index:3}
 .slot.filled{border-style:solid;background:#7ED957;animation:cheer .5s ease-in-out 2}
-.slotLabel{position:absolute;left:0;right:0;bottom:-24px;font-size:15px;font-weight:900}
+.slotLabel{position:absolute;left:2px;right:2px;bottom:2px;font-size:13px;font-weight:900;background:rgba(255,255,255,.85);border-radius:8px;line-height:1.15}
 .fortTray{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:10px;z-index:6}
-.fortItem{width:96px;height:96px;border-radius:24px;border:4px solid #0B2A5B;background:#fff;padding:10px;cursor:grab;touch-action:none;box-shadow:0 5px 0 rgba(11,42,91,.5)}
+.fortItem{width:82px;height:82px;border-radius:24px;border:4px solid #0B2A5B;background:#fff;padding:10px;cursor:grab;touch-action:none;box-shadow:0 5px 0 rgba(11,42,91,.5)}
 .fortItem.sel{background:#FFC400;transform:scale(1.12)}
 .fortItem.used{opacity:.25;pointer-events:none}
 /* Memory */
-.memGrid{position:absolute;inset:34px 12px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;z-index:3}
-.memCard{position:relative;overflow:hidden;border:4px solid #0B2A5B;border-radius:22px;background:repeating-linear-gradient(45deg,#29C5FF 0 18px,#0077E6 18px 36px);cursor:pointer;padding:14px;min-height:104px;font:inherit}
-.memCard .face{display:none;position:absolute;inset:10px}
+.memGrid{position:absolute;inset:36px 14px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;z-index:3;max-width:640px;margin:0 auto}
+.memCard{position:relative;overflow:hidden;border:4px solid #0B2A5B;border-radius:22px;background:repeating-linear-gradient(45deg,#29C5FF 0 18px,#0077E6 18px 36px);cursor:pointer;padding:0;min-height:0;font:inherit}
+.memCard .face{display:none;position:absolute;inset:12px;align-items:center;justify-content:center}
 .memCard.open,.memCard.matched{background:#fff}
-.memCard.open .face,.memCard.matched .face{display:block}
-.memCard .face svg{width:100%;height:100%;display:block}
+.memCard.open .face,.memCard.matched .face{display:flex}
+.memCard .face svg{width:100%;height:100%;max-width:150px;max-height:150px;display:block}
 .memCard.matched{background:#7ED957;animation:cheer .5s ease-in-out 2}
 .memCard .q{font-size:52px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #0B2A5B}
 .memCard.open .q,.memCard.matched .q{display:none}
@@ -213,7 +213,7 @@ svg{pointer-events:none}
  .slot{width:84px;height:84px}
  .fortItem{width:74px;height:74px}
  .fortTray{gap:6px}
- .memCard{min-height:118px}
+ .memCard{min-height:0}
  .flipCard{min-height:118px}
  .flakeBtn{width:92px;height:92px}
  .wishStar{width:92px;height:92px;font-size:66px}
@@ -865,7 +865,7 @@ function level5(){
  ];
  /* Slot spots shuffle among the pieces, so the fort builds differently
     every replay. Tray order shuffles too (below). */
- shuffle([{x:8,y:14},{x:70,y:14},{x:20,y:44},{x:62,y:44}]).forEach(function(sp,i){
+ shuffle([{x:4,y:12},{x:66,y:14},{x:24,y:36},{x:62,y:36}]).forEach(function(sp,i){
   pieces[i].x=sp.x;pieces[i].y=sp.y});
  var placed=0,selected=null;
  var slots={},items={};
