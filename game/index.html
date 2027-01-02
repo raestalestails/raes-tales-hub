@@ -127,14 +127,19 @@ svg{pointer-events:none}
 .cheerRow img:nth-child(2){animation-delay:.16s}.cheerRow img:nth-child(3){animation-delay:.32s}.cheerRow img:nth-child(4){animation-delay:.48s}
 .confetti{position:absolute;top:-20px;width:14px;height:22px;z-index:9;animation:fall 2.4s linear forwards;pointer-events:none}
 .celebrate{font-size:clamp(28px,7vw,42px);font-weight:900}
-/* Fort */
+/* Fort: one contained column layout (v22). Slots row and tray row are
+   separate grid/flex rows inside the stage, with top room reserved for
+   the count badge, so nothing can overlap or spill at any window size. */
 .fortScene{position:absolute;inset:0;background:linear-gradient(180deg,#FFE8B8,#FFD28A 65%,#C98A4B)}
-.fortFrame{position:absolute;left:50%;top:38px;transform:translateX(-50%);width:min(560px,92%);height:calc(100% - 132px);min-height:150px;border:6px dashed #0B2A5B;border-radius:160px 160px 24px 24px;background:rgba(255,255,255,.35);z-index:2}
-.slot{position:absolute;width:min(92px,20vw);height:min(92px,20vw);border-radius:24px;border:4px dashed #0B2A5B;background:rgba(255,255,255,.82);padding:8px 8px 20px;cursor:pointer;z-index:3}
+.fortLayout{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:52px 14px 10px;gap:10px}
+.fortFrame{flex:1 1 auto;min-height:0;display:flex;border:6px dashed #0B2A5B;border-radius:120px 120px 24px 24px;background:rgba(255,255,255,.35);padding:14px 16px}
+.fortSlots{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:center;justify-items:center;width:100%}
+.slot{position:relative;width:100%;max-width:150px;height:100%;max-height:170px;min-height:0;border-radius:24px;border:4px dashed #0B2A5B;background:rgba(255,255,255,.88);padding:8px 8px 24px;cursor:pointer;overflow:hidden}
 .slot.filled{border-style:solid;background:#7ED957;animation:cheer .5s ease-in-out 2}
-.slotLabel{position:absolute;left:2px;right:2px;bottom:2px;font-size:13px;font-weight:900;background:rgba(255,255,255,.85);border-radius:8px;line-height:1.15}
-.fortTray{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:10px;z-index:6}
-.fortItem{width:82px;height:82px;border-radius:24px;border:4px solid #0B2A5B;background:#fff;padding:10px;cursor:grab;touch-action:none;box-shadow:0 5px 0 rgba(11,42,91,.5)}
+.slot svg{display:block;width:100%;height:100%}
+.slotLabel{position:absolute;left:4px;right:4px;bottom:4px;font-size:14px;font-weight:900;background:rgba(255,255,255,.9);border-radius:8px;line-height:1.2;padding:1px 2px}
+.fortTray{flex:0 0 auto;display:flex;justify-content:center;gap:12px}
+.fortItem{width:clamp(62px,17dvh,84px);height:clamp(62px,17dvh,84px);flex:0 1 auto;border-radius:24px;border:4px solid #0B2A5B;background:#fff;padding:10px;cursor:grab;touch-action:none;box-shadow:0 5px 0 rgba(11,42,91,.5)}
 .fortItem.sel{background:#FFC400;transform:scale(1.12)}
 .fortItem.used{opacity:.25;pointer-events:none}
 /* Memory */
@@ -165,7 +170,7 @@ svg{pointer-events:none}
 .sticker.earned{border-style:solid;background:#FFF3C4;animation:popIn .4s ease}
 .sticker.locked{opacity:.45;filter:grayscale(1)}
 @media (max-height:900px){h1{font-size:23px}.stars{font-size:19px;min-height:24px}.level{font-size:16px;margin:2px 0}.map button{width:38px;height:38px;font-size:17px}.progress{height:13px;margin:4px 0}.toggles button{min-height:42px;padding:6px 11px;font-size:15px}.prompt{font-size:21px;padding:7px;margin:6px 0}.feedback{font-size:19px;min-height:28px;margin:5px 0}.btn{padding:11px 22px;min-height:54px;font-size:20px}.btn.big{font-size:24px;padding:13px 28px}.card{padding:10px}}
-@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:6px}#fetchThrower[data-thrower="rae"]{width:86px;height:178px}#fetchThrower[data-thrower="seth"]{width:114px;height:178px}#fetchThrower[data-thrower="josh"]{width:80px;height:172px}#fetchThrower[data-thrower="moose"]{width:150px;height:144px}#fetchThrower[data-thrower="teether"]{width:92px;height:59px}#fetchThrower[data-thrower="pip"]{width:62px;height:56px}#aceWrap{width:140px;height:121px;bottom:14px}.cheerRow img{height:96px}.fortItem{width:72px;height:72px}.slot{width:80px;height:80px}.helperRunner{width:76px;height:76px}.findItem{width:70px;height:70px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.jarWrap{width:150px;height:190px}.parade img{height:104px}.stage{height:clamp(260px,calc(100dvh - 430px),430px)}.mound img{width:118px;height:104px;margin-left:-59px}#fetchThrower{left:2px;bottom:6px}#fetchThrower[data-thrower="rae"]{width:86px;height:178px}#fetchThrower[data-thrower="seth"]{width:114px;height:178px}#fetchThrower[data-thrower="josh"]{width:80px;height:172px}#fetchThrower[data-thrower="moose"]{width:150px;height:144px}#fetchThrower[data-thrower="teether"]{width:92px;height:59px}#fetchThrower[data-thrower="pip"]{width:62px;height:56px}#aceWrap{width:140px;height:121px;bottom:14px}.cheerRow img{height:96px}.fortItem{width:74px;height:74px}.helperRunner{width:76px;height:76px}.findItem{width:70px;height:70px}.stickerBook{grid-template-columns:repeat(2,1fr)}}
 
 /* Pip acorn flip + Wish + Finale */
 .flipWrap{position:absolute;inset:8px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;z-index:3}
@@ -210,9 +215,13 @@ svg{pointer-events:none}
  .btn{min-height:64px}.btn.big{min-height:72px}
  .laneBtns button{min-width:118px;min-height:82px;font-size:40px}
  .findItem{width:84px;height:84px;padding:12px}
- .slot{width:84px;height:84px}
+ .fortLayout{padding:52px 8px 10px;gap:8px}
+ .fortFrame{padding:10px 8px;border-radius:70px 70px 20px 20px}
+ .fortSlots{gap:7px}
+ .slot{padding:5px 4px 22px;border-radius:18px}
+ .slotLabel{font-size:11px}
  .fortItem{width:74px;height:74px}
- .fortTray{gap:6px}
+ .fortTray{gap:7px}
  .memCard{min-height:0}
  .flipCard{min-height:118px}
  .flakeBtn{width:92px;height:92px}
@@ -855,7 +864,9 @@ function level4(){
 function level5(){
  sayPrompt("🏰 Build the blanket fort! Drag each thing, or tap it, then tap its spot!");
  var scene=el("div","fortScene");$("stage").appendChild(scene);
- var frame=el("div","fortFrame");$("stage").appendChild(frame);
+ var layout=el("div","fortLayout");$("stage").appendChild(layout);
+ var frame=el("div","fortFrame");layout.appendChild(frame);
+ var slotsRow=el("div","fortSlots");frame.appendChild(slotsRow);
  countBadge("🏰 0 / 4");
  var pieces=[
   {id:"blanket",name:"red blanket"},
@@ -863,21 +874,18 @@ function level5(){
   {id:"pillow",name:"pillow"},
   {id:"flashlight",name:"flashlight"}
  ];
- /* Slot spots shuffle among the pieces, so the fort builds differently
-    every replay. Tray order shuffles too (below). */
- shuffle([{x:4,y:12},{x:66,y:14},{x:24,y:36},{x:62,y:36}]).forEach(function(sp,i){
-  pieces[i].x=sp.x;pieces[i].y=sp.y});
+ /* Slot order shuffles every replay (grid row, so spots can never
+    overlap the tray or badge). Tray order shuffles too (below). */
  var placed=0,selected=null;
  var slots={},items={};
- pieces.forEach(function(p){
+ shuffle(pieces.slice()).forEach(function(p){
   var s=el("button","slot","");s.type="button";
-  s.style.left=p.x+"%";s.style.top=p.y+"%";
   s.setAttribute("aria-label",p.name+" spot");s.setAttribute("data-slot",p.id);
   s.appendChild(el("span","slotLabel",p.name));
   s.addEventListener("click",function(){tryPlace(p.id,s)});
-  $("stage").appendChild(s);slots[p.id]=s;
+  slotsRow.appendChild(s);slots[p.id]=s;
  });
- var tray=el("div","fortTray");$("stage").appendChild(tray);
+ var tray=el("div","fortTray");layout.appendChild(tray);
  shuffle(pieces).forEach(function(p){
   var b=el("button","fortItem",ICONS[p.id]);b.type="button";
   b.setAttribute("aria-label",p.name);b.setAttribute("data-piece",p.id);
